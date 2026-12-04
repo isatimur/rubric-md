@@ -75,5 +75,20 @@ export default {
 .theme-bright .d-seg{border-radius:.9em}
 .theme-bright .legend i{border-radius:50%}
 .theme-bright .legend{font-weight:700}
+.theme-bright.orient-portrait[data-kind="rubric"],.theme-bright.orient-portrait[data-kind="student"]{--pad:9mm 11mm 7.5mm}
+.theme-bright.orient-portrait[data-kind="rubric"]::before,.theme-bright.orient-portrait[data-kind="student"]::before{inset:3mm}
+.theme-bright.orient-portrait[data-kind="rubric"] .sh-head,.theme-bright.orient-portrait[data-kind="student"] .sh-head{margin-bottom:.5em;padding-bottom:1.15em}
+.theme-bright.orient-portrait[data-kind="rubric"] .sh-head::after,.theme-bright.orient-portrait[data-kind="student"] .sh-head::after{height:.6em}
+.theme-bright.orient-portrait[data-kind="rubric"] .sh-title,.theme-bright.orient-portrait[data-kind="student"] .sh-title{font-size:2.5em}
+.theme-bright.orient-portrait[data-kind="rubric"] .sh-sub,.theme-bright.orient-portrait[data-kind="student"] .sh-sub{font-size:1.15em;margin-top:.1em}
+.theme-bright.orient-portrait[data-kind="rubric"] .sh-kicker,.theme-bright.orient-portrait[data-kind="student"] .sh-kicker{margin-bottom:.3em}
+.theme-bright.orient-portrait[data-kind="rubric"] .sh-fields,.theme-bright.orient-portrait[data-kind="student"] .sh-fields{margin-top:.5em}
+.theme-bright.orient-portrait[data-kind="rubric"] .sh-task,.theme-bright.orient-portrait[data-kind="student"] .sh-task{padding:.35em .8em;margin-bottom:.5em;font-size:.95em}
+.theme-bright.orient-portrait[data-kind="rubric"] .sh-tick,.theme-bright.orient-portrait[data-kind="student"] .sh-tick{margin:-.1em 0 .3em}
+.theme-bright.orient-portrait[data-kind="rubric"] .blocks,.theme-bright.orient-portrait[data-kind="student"] .blocks{gap:.3em}
+.theme-bright.orient-portrait[data-kind="rubric"] .b-rows,.theme-bright.orient-portrait[data-kind="student"] .b-rows{gap:.15em;margin-top:.2em}
+.theme-bright.orient-portrait[data-kind="rubric"] .b-row,.theme-bright.orient-portrait[data-kind="student"] .b-row{padding:.2em .7em .2em .6em;--lbl-w:8.2em;gap:.6em}
+.theme-bright.orient-portrait[data-kind="rubric"] .b-head,.theme-bright.orient-portrait[data-kind="student"] .b-head{padding:.1em .7em}
+.theme-bright.orient-portrait .sh-foot{margin-top:.4em}
 `,
 };

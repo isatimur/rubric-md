@@ -31,19 +31,19 @@ L'élève présente un sujet de son choix pendant deux minutes, puis répond aux
 
 ### Aisance et fluidité (25%) {aisance}
 
-- Très bien: Le discours coule. Les pauses sont rares et servent le propos.
+- Très bien: Le discours est fluide. Les pauses sont rares et servent le propos.
 - Bien: Un débit régulier, avec quelques hésitations.
 - Satisfaisant: Des pauses fréquentes, mais l'élève va jusqu'au bout de ses idées.
-- Fragile: Des phrases courtes et hachées. Le jury aide souvent.
-- Insuffisant: L'élève s'arrête et ne reprend pas.
+- Fragile: Des phrases courtes et hachées. Le jury doit souvent relancer l'élève.
+- Insuffisant: L'élève s'arrête et ne reprend pas seul la parole.
 
 ### Vocabulaire et grammaire (25%) {langue}
 
 - Très bien: Un vocabulaire riche et précis. Les temps verbaux sont bien choisis.
-- Bien: Un vocabulaire varié. Des erreurs de grammaire sans conséquence.
+- Bien: Un vocabulaire varié. Des erreurs de grammaire qui ne changent pas le sens.
 - Satisfaisant: Un vocabulaire simple. Des erreurs qui reviennent, sans bloquer le sens.
 - Fragile: Un vocabulaire limité. Des erreurs qui changent le sens.
-- Insuffisant: Les phrases sont incorrectes ou en anglais.
+- Insuffisant: Les phrases sont le plus souvent incorrectes ou en anglais.
 
 ### Contenu et argumentation (20%) {contenu}
 
@@ -51,16 +51,16 @@ L'élève présente un sujet de son choix pendant deux minutes, puis répond aux
 - Bien: Un point de vue clair avec des exemples utiles.
 - Satisfaisant: Le point de vue se devine. Peu d'exemples.
 - Fragile: Les idées restent générales ou se répètent.
-- Insuffisant: Pas de point de vue.
+- Insuffisant: Aucun point de vue n'est exprimé.
 
 ### Interaction avec le jury (10%) {interaction}
 
 - Très bien: Comprend toutes les questions et relance la conversation.
-- Bien: Répond bien. Demande de répéter si besoin.
+- Bien: Répond bien et demande de répéter si besoin.
 - Satisfaisant: Répond aux questions simples.
-- Fragile: Comprend avec de l'aide.
-- Insuffisant: Ne répond pas.
+- Fragile: Ne comprend les questions qu'avec de l'aide.
+- Insuffisant: Ne répond pas aux questions.
 
 ## Remarques
 
-Le jury note chaque critère à voix basse, puis compare ses notes après le départ de l'élève.
+Le jury note chaque critère de son côté, puis compare ses notes après le départ de l'élève.
