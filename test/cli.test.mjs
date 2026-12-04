@@ -84,6 +84,14 @@ test('preview renders the chosen themes; template prints the scores header', () 
   assert.equal(r.status, 0, r.stderr);
   assert.equal((fs.readFileSync(out, 'utf8').match(/<figure/g) || []).length, 2);
   assert.equal(run(['template', example]).stdout.trim(), 'student,thesis,evidence,organization,style,conventions,comment');
+  const fr = path.join(path.dirname(example), 'oral-exam-fr.md');
+  assert.equal(run(['template', fr]).stdout.trim(), 'Élève,prononciation,aisance,langue,contenu,interaction,Commentaires');
+  // The French header must read back as a valid scores file.
+  const frCsv = path.join(tmp, 'fr.md');
+  fs.writeFileSync(frCsv, fs.readFileSync(fr, 'utf8').replace(/^scores:.*\n/m, ''));
+  const hdr = path.join(tmp, 'fr-scores.csv');
+  fs.writeFileSync(hdr, 'Élève,prononciation,aisance,langue,contenu,interaction,Commentaires\nAnna,3,3,3,3,3,Bien\n');
+  assert.equal(run(['validate', frCsv, '--scores', hdr]).status, 0);
 });
 
 test('usage errors exit 2', () => {

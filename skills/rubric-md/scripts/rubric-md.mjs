@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { loadRubric } from './lib/load.mjs';
 import { renderRubric, renderPreview, VIEWS, PREVIEW_THEMES } from './lib/render.mjs';
 import { PAPERS, PAPER_IDS, DEFAULT_PAPER, ORIENTATIONS, DEFAULT_ORIENTATION } from './lib/papers.mjs';
+import { labelsFor } from './lib/i18n.mjs';
 import { THEMES, THEME_IDS, DEFAULT_THEME } from './themes/index.mjs';
 
 export const VERSION = '0.1.0';
@@ -130,7 +131,11 @@ export async function run(argv = process.argv.slice(2)) {
     }
     case 'template': {
       const { doc } = load(file, { ...args, scores: undefined });
-      process.stdout.write(`${['student', ...doc.criteria.map((c) => c.id), 'comment'].join(',')}\n`);
+      const L = labelsFor(doc.lang, doc.labels);
+      const en = labelsFor('en');
+      // English keeps the short lowercase header; other languages use their own words.
+      const head = [L.student === en.student ? 'student' : L.student, ...doc.criteria.map((c) => c.id), L.comment === en.comment ? 'comment' : L.comment];
+      process.stdout.write(`${head.join(',')}\n`);
       return;
     }
     case 'pdf': {

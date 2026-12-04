@@ -5,9 +5,10 @@ import { parseCsv } from './csv.mjs';
 import { parseYaml } from './yaml.mjs';
 import { rangeText } from './rubric.mjs';
 import { slug } from './text.mjs';
+import { labelsFor } from './i18n.mjs';
 
-const NAME_KEYS = ['student', 'name', 'nom', 'eleve', 'etudiant', 'alumno', 'aluno', 'schuler', 'schulerin', 'nome'];
-const COMMENT_KEYS = ['comment', 'comments', 'commentaire', 'commentaires', 'comentario', 'comentarios', 'comentario', 'kommentar', 'anmerkung'];
+const NAME_KEYS = ['student', 'name', 'nom', 'eleve', 'etudiant', 'alumno', 'aluno', 'schuler', 'schulerin', 'schuler-in', 'nome'];
+const COMMENT_KEYS = ['comment', 'comments', 'commentaire', 'commentaires', 'comentario', 'comentarios', 'comentario', 'kommentar', 'anmerkung', 'anmerkungen'];
 const ID_KEYS = ['id', 'student-id', 'studentid'];
 const CLASS_KEYS = ['class', 'classe', 'clase', 'turma', 'klasse', 'group', 'groupe', 'grupo', 'gruppe'];
 const IGNORED_KEYS = ['date', 'scores'];
@@ -49,6 +50,10 @@ export function parseScores(text, kind, doc) {
   const warnings = [];
   const students = [];
   const seenCrit = new Set();
+  // The rubric's own labels (for example "Élève") count as column names too.
+  const L = labelsFor(doc.lang, doc.labels);
+  const nameKeys = [...NAME_KEYS, slug(L.student)];
+  const commentKeys = [...COMMENT_KEYS, slug(L.comment)];
 
   if (kind === 'csv') {
     let table;
@@ -60,8 +65,8 @@ export function parseScores(text, kind, doc) {
     if (!table.header.length) return { students, errors: ['the scores file is empty; the first row must name the columns'], warnings };
     const cols = table.header.map((h) => {
       const k = slug(h);
-      if (NAME_KEYS.includes(k)) return { type: 'name' };
-      if (COMMENT_KEYS.includes(k)) return { type: 'comment' };
+      if (nameKeys.includes(k)) return { type: 'name' };
+      if (commentKeys.includes(k)) return { type: 'comment' };
       if (ID_KEYS.includes(k)) return { type: 'id' };
       if (CLASS_KEYS.includes(k)) return { type: 'class' };
       if (IGNORED_KEYS.includes(k)) return { type: 'skip' };
@@ -108,8 +113,8 @@ export function parseScores(text, kind, doc) {
       for (const [key, v] of Object.entries(raw)) {
         const k = slug(key);
         if (key === 'scores' && typeof v === 'object') continue;
-        if (NAME_KEYS.includes(k)) s.name = String(v ?? '').trim();
-        else if (COMMENT_KEYS.includes(k)) s.comment = String(v ?? '').trim();
+        if (nameKeys.includes(k)) s.name = String(v ?? '').trim();
+        else if (commentKeys.includes(k)) s.comment = String(v ?? '').trim();
         else if (ID_KEYS.includes(k)) s.id = String(v ?? '').trim();
         else if (CLASS_KEYS.includes(k)) s.cls = String(v ?? '').trim();
         else if (IGNORED_KEYS.includes(k)) continue;
