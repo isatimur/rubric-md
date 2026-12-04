@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "rubric-md",
+  "displayName": "Rubric MD",
+  "version": "0.1.0",
+  "description": "Write grading criteria in Markdown and print a clear rubric, with student score sheets. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/rubric-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/rubric-md/",
+  "repository": "https://github.com/isatimur/rubric-md",
+  "license": "MIT",
+  "keywords": ["rubric", "grading", "education", "score-sheet", "agent-skill", "claude-code", "claude-skill"]
+}

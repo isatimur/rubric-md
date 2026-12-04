@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rubric MD social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { background: #f3f5fa repeating-linear-gradient(to bottom, transparent 0 39px, #dde3f0 39px 40px); color: #0d1a33; font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; position: relative; }
+  .margin { position: absolute; left: 56px; top: 0; bottom: 0; width: 2px; background: rgba(212, 43, 43, .35); }
+  .copy { position: absolute; left: 96px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .name { font: 600 24px/1 "JetBrains Mono", ui-monospace, Menlo, monospace; color: #d42b2b; letter-spacing: -.01em; }
+  h1 { font-family: "Instrument Serif", "Iowan Old Style", Georgia, serif; font-weight: 400; font-size: 112px; line-height: .92; letter-spacing: -.02em; }
+  p { font-size: 30px; line-height: 1.32; color: #475776; max-width: 520px; }
+  .tags { font: 600 18px/1 "JetBrains Mono", ui-monospace, Menlo, monospace; display: flex; gap: 14px; margin-top: 6px; }
+  .tags span { border: 2px solid #0d1a33; padding: 8px 12px; border-radius: 6px; }
+  .shot { position: absolute; background: #fff; box-shadow: 0 2px 4px rgba(13, 26, 51, .14), 0 26px 54px rgba(13, 26, 51, .28); }
+  .shot img { width: 100%; display: block; }
+  .a { width: 560px; right: 50px; top: 70px; transform: rotate(-2deg); }
+  .b { width: 430px; right: 40px; bottom: 40px; transform: rotate(3deg); }
+  .c { width: 340px; right: 470px; bottom: 36px; transform: rotate(-4deg); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #0d1a33; }
+  .tick { position: absolute; left: 0; bottom: 0; width: 120px; height: 14px; background: #d42b2b; }
+</style>
+</head>
+<body>
+  <div class="margin"></div>
+  <div class="copy">
+    <div class="name">rubric-md</div>
+    <h1>Rubric MD</h1>
+    <p>Write grading criteria in Markdown and print a clear rubric, with student score sheets.</p>
+    <div class="tags"><span>agent skill</span><span>zero-dep CLI</span><span>MIT</span></div>
+  </div>
+  <div class="shot a"><img src="../../site/shots/academic-rubric.jpg" alt=""></div>
+  <div class="shot b"><img src="../../site/shots/bright-sheet.jpg" alt=""></div>
+  <div class="bar"></div><div class="tick"></div>
+</body>
+</html>

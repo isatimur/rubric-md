@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Rubric MD",
+      "description": "Write grading criteria in Markdown and print a clear rubric, with student score sheets.",
+      "skills": ["rubric-md"]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# One entry per student. Scores use the criterion ids from the rubric.
+- student: Noor Haddad
+  class: 7C
+  scores: {question: 3, method: 2, data: 3, conclusion: 2, display: 3}
+  comment: A sharp question. Name one source of error in your conclusion.
+- student: Ben Whitfield
+  class: 7C
+  scores: {question: 2, method: 2, data: 1, conclusion: 2, display: 2}
+  comment: A fair test. Add titles and units to your graph.
+- student: Ximena Duarte
+  class: 7A
+  scores: {question: 3, method: 3, data: 3, conclusion: 3, display: 2}
+  comment: A model notebook. Practise answering questions out loud.
+- student: Tomasz Kowalczyk
+  class: 7A
+  scores: {question: 2, method: 1, data: 2, conclusion: 1, display: 2}
+- student: Aiko Mori
+  class: 7C
+  scores: {question: 2, method: 3, data: 2, conclusion: 2, display: 3}
+  comment: Clear steps that another student could repeat.
+- student: Kwame Boateng
+  class: 7A
+  scores: {question: 1, method: 1, data: 1, conclusion: 0, display: 1}
+  comment: Let us meet on Monday and rebuild the method together.

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending" data-sheets="10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Fair Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Caveat:wght@500;700&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--w:297mm;--h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8d9d5;display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 16px;min-height:100vh}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;padding:var(--pad);
+  background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(var(--fs) * var(--scale, 1));line-height:1.35;
+  overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18)}
+.sheet code{font-family:var(--label);font-size:.92em}
+.sh-head{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:2em;align-items:end}
+.sh-id{min-width:0}
+.sh-kicker{font-family:var(--label)}
+.sh-title{font-family:var(--head);font-weight:var(--head-w,700);line-height:1.05;text-wrap:balance}
+.sh-sub{margin-top:.3em}
+.sh-tag{text-align:end;font-family:var(--label);white-space:nowrap}
+.sh-tag b{display:block;font-weight:inherit}
+.sh-fields{grid-column:1/-1;display:flex;gap:2.4em;margin-top:1.1em}
+.fld{flex:1;display:flex;align-items:flex-end;gap:.6em;border-bottom:.1em solid var(--ink);padding-bottom:.15em;font-family:var(--label)}
+.fld.short{flex:.5}
+.sh-task{flex:none}
+.sh-task p+p,.sh-task p+ul,.sh-task ul+p{margin-top:.4em}
+.sh-task ul{padding-inline-start:1.3em}
+.sh-main{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.sh-foot{flex:none;display:flex;gap:2em;align-items:flex-end;justify-content:space-between}
+.sh-notes{flex:1}
+.sh-notes p+p{margin-top:.3em}
+.sh-sign{display:flex;gap:2em;flex:1;font-family:var(--label)}
+.sh-sign .fld{flex:1}
+.rub{width:100%;flex:1 1 auto;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.rub th,.rub td{vertical-align:top;text-align:start}
+.rub .col-crit{width:var(--crit-w,17%)}
+.crit{position:relative}
+.c-idx{display:block;font-family:var(--label)}
+.c-name{display:block;font-family:var(--head);font-weight:var(--crit-w-weight,700);line-height:1.15}
+.c-w{display:inline-block;font-family:var(--label)}
+.c-desc{display:block;margin-top:.35em;font-weight:400}
+.h-lvl .l-name{display:block;font-family:var(--head);line-height:1.1}
+.h-lvl .l-pts,.l-pts{display:block;font-family:var(--label)}
+.h-lvl .l-blurb{display:block;font-weight:400;margin-top:.2em}
+.cell{position:relative;line-height:1.32}
+.cell.cb{padding-block-end:2.3em}
+.cell .box{position:absolute;inset-inline-end:.6em;inset-block-end:.6em}
+.cell.blank{min-height:3em}
+.cell ul{padding-inline-start:1.1em}
+.box{display:inline-block;flex:none;width:1.1em;height:1.1em;border:.13em solid var(--ink);border-radius:var(--box-r,.15em);background:var(--box-bg,transparent);vertical-align:-.15em}
+.blocks{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:.6em;min-height:0}
+.blk{flex:1 1 0;display:flex;flex-direction:column;min-height:0}
+.b-head{display:flex;align-items:baseline;gap:.6em}
+.b-head .c-name{flex:1}
+.b-rows{flex:1;display:flex;flex-direction:column}
+.b-row{flex:1;display:grid;grid-template-columns:var(--lbl-w,9em) 1fr auto;gap:.8em;align-items:start;position:relative}
+.b-lvl{display:flex;align-items:baseline;justify-content:space-between;gap:.5em}
+.b-row .l-name{font-family:var(--head);line-height:1.1;display:block}
+.b-row .l-pts{display:block;white-space:nowrap}
+.b-row .b-txt{line-height:1.3}
+.b-row .box{margin-top:.1em}
+.srows{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.srow{flex:1 1 0;display:grid;grid-template-columns:var(--s-crit,22%) 1fr var(--s-score,7.5em);column-gap:1.4em;align-items:center;min-height:0}
+.s-crit{min-width:0}
+.s-mid{min-width:0}
+.s-desc{margin-top:.35em;line-height:1.3}
+.s-score{text-align:end;font-family:var(--label)}
+.s-score b{display:block;font-size:1.9em;line-height:1;font-weight:700}
+.s-score span{display:block}
+.meter{display:flex;gap:.25em}
+.seg{flex:1;min-width:0;padding:.38em .4em;line-height:1.1;text-align:center;border:.08em solid var(--rule);color:var(--muted);font-family:var(--label)}
+.seg.on{border-color:var(--lc);background:var(--lc);color:var(--on,#fff);font-weight:700}
+.stotal{flex:none;display:flex;gap:2em;align-items:stretch}
+.t-box{display:flex;flex-direction:column;justify-content:center}
+.t-box b{font-family:var(--head);font-size:2.4em;line-height:1;font-weight:var(--head-w,700)}
+.t-lab{font-family:var(--label);display:block}
+.scomment{flex:none;min-height:5.5em;display:flex;flex-direction:column}
+.scomment p{margin-top:.3em;line-height:1.4}
+.scomment .lines{flex:1;margin-top:.3em;background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.55em,var(--rule) 1.55em,var(--rule) calc(1.55em + .06em))}
+.sum{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto}
+.sum th,.sum td{text-align:center;padding:var(--rp,.45em) .5em;font-variant-numeric:tabular-nums}
+.pbar{display:block;position:relative;height:.3em;margin:.3em auto 0;width:4.2em;background:var(--rule)}
+.pbar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--accent)}
+.sum th:first-child,.sum td:first-child{text-align:start}
+.sum thead th{vertical-align:bottom;font-family:var(--head);line-height:1.1}
+.sum thead th:nth-last-child(-n+2){white-space:nowrap;overflow-wrap:normal}
+.sum .s-pct{font-weight:700}
+.sum tfoot th{font-family:var(--label)}
+.sum .low{color:var(--muted)}
+.dist{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-around;gap:.4em}
+.d-row{display:grid;grid-template-columns:var(--d-crit,24%) 1fr 4em;column-gap:1.2em;align-items:center}
+.d-bar{display:flex;height:3.4em;gap:.18em}
+.d-seg{display:flex;align-items:center;justify-content:center;min-width:0;background:var(--lc);color:var(--on,#fff);font-family:var(--label);font-weight:700}
+.d-mean{text-align:end;font-family:var(--label)}
+.legend{display:flex;flex-wrap:wrap;gap:.4em 1.4em;font-family:var(--label);margin-bottom:.8em}
+.legend span{display:inline-flex;align-items:center;gap:.45em}
+.legend i{width:1em;height:1em;background:var(--lc);display:inline-block}
+.star{display:inline-block;width:1em;height:1em;background:currentColor;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}
+.preview{display:flex;flex-direction:column;align-items:center;gap:14px}
+.frame{width:calc(var(--w) * var(--z));height:calc(var(--h) * var(--z));box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18)}
+.frame .sheet{transform:scale(var(--z));transform-origin:0 0;box-shadow:none}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+body.previews{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:36px}
+@media print{
+  html,body{width:var(--w)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none;break-after:page;break-inside:avoid}
+  .sheet:last-child{break-after:auto}
+}
+
+.theme-lab{--paper:#fcfdff;--ink:#17265a;--muted:#4b5a86;--rule:#9fb8dc;--accent:#d23c4a;
+  --head:"Space Mono","SF Mono",Menlo,Consolas,monospace;--body:"IBM Plex Sans","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans CJK JP",sans-serif;--label:"Space Mono","SF Mono",Menlo,Consolas,monospace;
+  --hand:"Caveat","Segoe Script","Bradley Hand",cursive;--fs:9pt;--pad:12mm 12mm 11mm 21mm;--crit-w:19%;--head-w:700;--box-r:.12em .25em .15em .3em;--box-bg:#fff;
+  --l0:#14804f;--l1:#1f4fbf;--l2:#b7710f;--l3:#c8402a;--l4:#8a2fa0;--l5:#2a8a9a;
+  background-color:#fcfdff;background-image:linear-gradient(#a9c5ea .22mm,transparent .22mm),linear-gradient(90deg,#a9c5ea .22mm,transparent .22mm);background-size:5mm 5mm;background-position:-1mm 3mm}
+.theme-lab::before{content:"";position:absolute;top:0;bottom:0;left:15mm;width:.35mm;background:#d23c4a;opacity:.75}
+.theme-lab::after{content:"";position:absolute;top:-3mm;right:22mm;width:30mm;height:9mm;background:rgba(246,214,110,.65);transform:rotate(3deg);box-shadow:0 .3mm .6mm rgba(0,0,0,.12)}
+.theme-lab .sh-head{margin-bottom:.9em;padding-bottom:.6em;border-bottom:.45mm solid #17265a}
+.theme-lab .sh-kicker{font-size:.72em;text-transform:uppercase;letter-spacing:.06em;color:#d23c4a;margin-bottom:.55em}
+.theme-lab .sh-title{font-size:2.45em;line-height:1.05;letter-spacing:-.04em}
+.theme-lab .sh-sub{font-family:var(--hand);font-size:1.9em;line-height:1;color:#d23c4a;transform:rotate(-1deg);transform-origin:left;font-weight:600}
+.theme-lab .sh-tag{font-size:.72em;text-transform:uppercase;letter-spacing:.06em;border:.4mm solid #17265a;padding:.55em .9em;background:#fff;transform:rotate(1.5deg);line-height:1.4}
+.theme-lab .sh-tag b{font-size:1.5em;letter-spacing:-.02em}
+.theme-lab .sh-task{background:rgba(255,255,255,.86);border:.3mm solid #17265a;padding:.6em .9em .7em;margin-bottom:.9em;font-size:1.02em;max-width:84%;border-radius:.2em .4em .25em .5em}
+.theme-lab .t-lab{font-family:var(--label);font-size:.68em;text-transform:uppercase;letter-spacing:.1em;color:#d23c4a;font-weight:700;margin-bottom:.25em}
+.theme-lab .sh-tick{font-family:var(--hand);font-size:1.5em;color:#d23c4a;margin:-.35em 0 .35em;line-height:1}
+.theme-lab .rub{background:rgba(255,255,255,.88);border:.4mm solid #17265a}
+.theme-lab .rub thead th{padding:.6em .7em;background:#e7f0fb;border-bottom:.4mm solid #17265a;border-inline-start:.2mm solid #17265a}
+.theme-lab .rub thead .h-crit{font-family:var(--label);font-size:.7em;text-transform:uppercase;letter-spacing:.08em;vertical-align:bottom;border-inline-start:none}
+.theme-lab .h-lvl .l-name{font-size:1.05em;font-weight:700;color:var(--lc,#17265a);letter-spacing:-.02em}
+.theme-lab .h-lvl .l-pts{font-size:.7em;color:var(--muted);margin-top:.3em}
+.theme-lab .rub tbody th,.theme-lab .rub tbody td{padding:.65em .75em;border-top:.2mm solid #17265a;border-inline-start:.2mm solid #17265a}
+.theme-lab .rub tbody th.crit{border-inline-start:none}
+.theme-lab .c-idx{font-size:.7em;color:var(--muted);margin-bottom:.25em}
+.theme-lab .c-idx::before{content:"#"}
+.theme-lab .c-name{font-size:.98em;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.theme-lab .c-w{font-family:var(--hand);font-size:1.7em;line-height:1;color:#d23c4a;border:.35mm solid #d23c4a;border-radius:50%/45%;padding:.02em .35em;margin-top:.25em;transform:rotate(-4deg);font-weight:700}
+.theme-lab .c-desc{font-size:.9em;color:var(--muted)}
+.theme-lab .cell{font-size:1em;border-top:.2mm solid #17265a}
+.theme-lab .cell::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:.8mm;background:var(--lc);opacity:.8}
+.theme-lab .cell.blank::before{display:none}
+.theme-lab .cell.blank{background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.5em,#9fb8dc 1.5em,#9fb8dc calc(1.5em + .1mm))}
+.theme-lab .box{border-width:.35mm;transform:rotate(-2deg)}
+.theme-lab .sh-foot{margin-top:.9em;font-size:.9em}
+.theme-lab .sh-notes{max-width:75%;background:rgba(255,255,255,.86);padding:.3em .7em;border-inline-start:.8mm solid #d23c4a}
+.theme-lab .fld{border-bottom:.35mm solid #17265a;font-size:.78em;text-transform:uppercase;letter-spacing:.05em}
+.theme-lab .b-head{border-bottom:.4mm solid #17265a;padding-bottom:.2em;align-items:center;background:rgba(255,255,255,.85)}
+.theme-lab .b-head .c-w{font-size:1.5em}
+.theme-lab .b-row{background:rgba(255,255,255,.88);border-bottom:.2mm solid #17265a;padding:.4em .5em;--lbl-w:9.6em}
+.theme-lab .b-row .l-name{font-weight:700;color:var(--lc);font-size:1em;letter-spacing:-.02em}
+.theme-lab .b-row .l-pts{font-size:.7em;color:var(--muted)}
+.theme-lab .srow{background:rgba(255,255,255,.88);border-bottom:.2mm solid #17265a;padding:.5em .7em}
+.theme-lab .srow:first-child{border-top:.4mm solid #17265a}
+.theme-lab .s-score b{font-size:2em;letter-spacing:-.05em}
+.theme-lab .s-score{font-size:.75em}
+.theme-lab .seg{font-size:.68em;border-width:.25mm;border-color:#17265a;color:var(--muted);background:#fff;padding:.5em .3em;text-transform:uppercase;letter-spacing:.02em}
+.theme-lab .seg.on{background:var(--lc);color:#fff;transform:rotate(-1deg);box-shadow:.5mm .5mm 0 #17265a}
+.theme-lab .s-desc{font-size:.97em}
+.theme-lab .stotal{margin:.8em 0;gap:1.4em}
+.theme-lab .t-box{background:rgba(255,255,255,.9);border:.4mm solid #17265a;padding:.5em 1em}
+.theme-lab .t-box b{font-size:2.5em;letter-spacing:-.06em}
+.theme-lab .t-box.pct b{color:#d23c4a}
+.theme-lab .scomment{background:rgba(255,255,255,.88);padding:.4em .8em;border:.3mm solid #17265a}
+.theme-lab .scomment p{font-family:var(--hand);font-size:1.8em;line-height:1.05;color:#d23c4a;font-weight:600}
+.theme-lab .sum{background:rgba(255,255,255,.9);border:.4mm solid #17265a}
+.theme-lab .sum thead th{background:#e7f0fb;border-bottom:.4mm solid #17265a;font-size:.8em;text-transform:uppercase;letter-spacing:-.01em;font-weight:700}
+.theme-lab .sum tbody th,.theme-lab .sum tbody td{border-bottom:.15mm solid #9fb8dc}
+.theme-lab .sum tbody th{font-weight:600}
+.theme-lab .sum tfoot th,.theme-lab .sum tfoot td{border-top:.4mm solid #17265a;background:#fff7d6;font-size:.82em}
+.theme-lab .sum .s-pct{color:#d23c4a;font-weight:700}
+.theme-lab .pbar{height:.4em;background:#d9e5f5}
+.theme-lab .pbar::after{background:var(--l1)}
+.theme-lab .dist{background:rgba(255,255,255,.88);border:.3mm solid #17265a;padding:.6em .9em}
+.theme-lab .d-seg{border:.3mm solid #17265a}
+.theme-lab .legend{background:rgba(255,255,255,.88);font-size:.78em;padding:.3em .6em;width:fit-content}
+
+</style>
+</head>
+<body>
+<section class="sheet sheet-rubric theme-lab orient-landscape" data-kind="rubric" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Science 7 · Fernhill Middle School  ·  Mr. Osei  ·  Spring fair</p><h1 class="sh-title" dir="auto">Science Fair Project</h1><p class="sh-sub" dir="auto">Ask a question, test it, show what you found</p></div>
+<div class="sh-tag"><b>Rubric</b><span>100% · 15 pts</span></div>
+
+</header><div class="sh-task"><span class="t-lab">The task</span><p dir="auto">Choose a question you can test. Run a fair test, record your results, and present them at the fair. Keep a lab notebook from the first day.</p></div><div class="sh-main"><table class="rub" data-cols="4">
+<colgroup><col class="col-crit"><col><col><col><col></colgroup>
+<thead><tr><th class="h-crit" scope="col">Criterion</th><th class="h-lvl" scope="col" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span class="l-name" dir="auto">Expert</span><span class="l-pts">3 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span class="l-name" dir="auto">Capable</span><span class="l-pts">2 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span class="l-name" dir="auto">Emerging</span><span class="l-pts">1 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span class="l-name" dir="auto">Not yet</span><span class="l-pts">0 pts</span></th></tr></thead>
+<tbody><tr><th class="crit" scope="row"><span class="c-idx">01</span><span class="c-name" dir="auto">Question and hypothesis</span><span class="c-w">25%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">A focused question that can be tested. The hypothesis says what will happen and why.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A testable question and a hypothesis that says what will happen.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The question is too broad, or the hypothesis is a guess with no reason.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No question or hypothesis in the notebook.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">02</span><span class="c-name" dir="auto">Method and fair test</span><span class="c-w">25%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">One thing changes at a time. The steps are clear enough for another student to repeat.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A fair test with small gaps in the steps or in what stays the same.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">More than one thing changes, or the steps are hard to follow.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No method is written down.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">03</span><span class="c-name" dir="auto">Data and graphs</span><span class="c-w">20%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">Repeated trials in a neat table. Graphs have titles, labels and units.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A table and a graph. A label or unit is missing.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">Some data, with no graph or an unclear one.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No data recorded.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">04</span><span class="c-name" dir="auto">Conclusion</span><span class="c-w">20%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">The answer uses the data. It compares the result with the hypothesis and names one source of error.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">The answer matches the data. The hypothesis is mentioned.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The answer is partly supported by the data.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No conclusion.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">05</span><span class="c-name" dir="auto">Display and talk</span><span class="c-w">10%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">A clear display. The student explains it with confidence and answers questions.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A tidy display. The student explains the main steps.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The display is hard to read, or the talk needs prompts.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No display or talk.</span></td></tr></tbody></table></div><footer class="sh-foot"><div class="sh-notes"><span class="t-lab">Notes</span><p dir="auto">Share your notebook with a partner before the fair. Ask them to repeat one step from your method.</p></div></footer>
+</section>
+<section class="sheet sheet-student theme-lab orient-landscape" data-kind="student" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Science 7 · Fernhill Middle School  ·  Mr. Osei  ·  Spring fair</p><h1 class="sh-title" dir="auto">Science Fair Project</h1><p class="sh-sub" dir="auto">Ask a question, test it, show what you found</p></div>
+<div class="sh-tag"><b>Self check</b><span>100% · 15 pts</span></div>
+<div class="sh-fields"><div class="fld "><span>Name</span></div><div class="fld short"><span>Class</span></div><div class="fld short"><span>Date</span></div></div>
+</header><div class="sh-task"><span class="t-lab">The task</span><p dir="auto">Choose a question you can test. Run a fair test, record your results, and present them at the fair. Keep a lab notebook from the first day.</p></div><p class="sh-sub sh-tick" dir="auto">Tick the box that matches your work.</p><div class="sh-main"><table class="rub" data-cols="4">
+<colgroup><col class="col-crit"><col><col><col><col></colgroup>
+<thead><tr><th class="h-crit" scope="col">Criterion</th><th class="h-lvl" scope="col" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span class="l-name" dir="auto">Expert</span><span class="l-pts">3 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span class="l-name" dir="auto">Capable</span><span class="l-pts">2 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span class="l-name" dir="auto">Emerging</span><span class="l-pts">1 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span class="l-name" dir="auto">Not yet</span><span class="l-pts">0 pts</span></th></tr></thead>
+<tbody><tr><th class="crit" scope="row"><span class="c-idx">01</span><span class="c-name" dir="auto">Question and hypothesis</span><span class="c-w">25%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">A focused question that can be tested. The hypothesis says what will happen and why.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A testable question and a hypothesis that says what will happen.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The question is too broad, or the hypothesis is a guess with no reason.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No question or hypothesis in the notebook.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">02</span><span class="c-name" dir="auto">Method and fair test</span><span class="c-w">25%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">One thing changes at a time. The steps are clear enough for another student to repeat.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A fair test with small gaps in the steps or in what stays the same.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">More than one thing changes, or the steps are hard to follow.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No method is written down.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">03</span><span class="c-name" dir="auto">Data and graphs</span><span class="c-w">20%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">Repeated trials in a neat table. Graphs have titles, labels and units.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A table and a graph. A label or unit is missing.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">Some data, with no graph or an unclear one.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No data recorded.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">04</span><span class="c-name" dir="auto">Conclusion</span><span class="c-w">20%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">The answer uses the data. It compares the result with the hypothesis and names one source of error.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">The answer matches the data. The hypothesis is mentioned.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The answer is partly supported by the data.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No conclusion.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">05</span><span class="c-name" dir="auto">Display and talk</span><span class="c-w">10%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">A clear display. The student explains it with confidence and answers questions.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A tidy display. The student explains the main steps.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The display is hard to read, or the talk needs prompts.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No display or talk.</span><i class="box" aria-hidden="true"></i></td></tr></tbody></table></div><footer class="sh-foot"><div class="sh-sign"><div class="fld"><span>My score</span><span>/ 15</span></div><div class="fld"><span>Teacher</span></div></div></footer>
+</section>
+<section class="sheet sheet-sheet theme-lab orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Science Fair Project  ·  7C</p><h1 class="sh-title" dir="auto">Noor Haddad</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>Science 7 · Fernhill Middle School · Spring fair</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Question and hypothesis</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A focused question that can be tested. The hypothesis says what will happen and why.</p></div>
+<div class="s-score"><b>3</b><span>of 3</span><span>25 / 25</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Method and fair test</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A fair test with small gaps in the steps or in what stays the same.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>16.7 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Data and graphs</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">Repeated trials in a neat table. Graphs have titles, labels and units.</p></div>
+<div class="s-score"><b>3</b><span>of 3</span><span>20 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Conclusion</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">The answer matches the data. The hypothesis is mentioned.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>13.3 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Display and talk</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A clear display. The student explains it with confidence and answers questions.</p></div>
+<div class="s-score"><b>3</b><span>of 3</span><span>10 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>13</b><span>of 15 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>85%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">A sharp question. Name one source of error in your conclusion.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-lab orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Science Fair Project  ·  7C</p><h1 class="sh-title" dir="auto">Ben Whitfield</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>Science 7 · Fernhill Middle School · Spring fair</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Question and hypothesis</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A testable question and a hypothesis that says what will happen.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>16.7 / 25</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Method and fair test</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A fair test with small gaps in the steps or in what stays the same.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>16.7 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Data and graphs</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">Some data, with no graph or an unclear one.</p></div>
+<div class="s-score"><b>1</b><span>of 3</span><span>6.7 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Conclusion</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">The answer matches the data. The hypothesis is mentioned.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>13.3 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Display and talk</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A tidy display. The student explains the main steps.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>6.7 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>9</b><span>of 15 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>60%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">A fair test. Add titles and units to your graph.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-lab orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Science Fair Project  ·  7A</p><h1 class="sh-title" dir="auto">Ximena Duarte</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>Science 7 · Fernhill Middle School · Spring fair</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Question and hypothesis</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A focused question that can be tested. The hypothesis says what will happen and why.</p></div>
+<div class="s-score"><b>3</b><span>of 3</span><span>25 / 25</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Method and fair test</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">One thing changes at a time. The steps are clear enough for another student to repeat.</p></div>
+<div class="s-score"><b>3</b><span>of 3</span><span>25 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Data and graphs</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">Repeated trials in a neat table. Graphs have titles, labels and units.</p></div>
+<div class="s-score"><b>3</b><span>of 3</span><span>20 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Conclusion</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">The answer uses the data. It compares the result with the hypothesis and names one source of error.</p></div>
+<div class="s-score"><b>3</b><span>of 3</span><span>20 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Display and talk</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A tidy display. The student explains the main steps.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>6.7 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>14</b><span>of 15 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>96.7%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">A model notebook. Practise answering questions out loud.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-lab orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Science Fair Project  ·  7A</p><h1 class="sh-title" dir="auto">Tomasz Kowalczyk</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>Science 7 · Fernhill Middle School · Spring fair</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Question and hypothesis</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A testable question and a hypothesis that says what will happen.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>16.7 / 25</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Method and fair test</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">More than one thing changes, or the steps are hard to follow.</p></div>
+<div class="s-score"><b>1</b><span>of 3</span><span>8.3 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Data and graphs</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A table and a graph. A label or unit is missing.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>13.3 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Conclusion</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">The answer is partly supported by the data.</p></div>
+<div class="s-score"><b>1</b><span>of 3</span><span>6.7 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Display and talk</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A tidy display. The student explains the main steps.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>6.7 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>8</b><span>of 15 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>51.7%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><div class="lines"></div></div></div>
+</section>
+<section class="sheet sheet-sheet theme-lab orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Science Fair Project  ·  7C</p><h1 class="sh-title" dir="auto">Aiko Mori</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>Science 7 · Fernhill Middle School · Spring fair</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Question and hypothesis</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A testable question and a hypothesis that says what will happen.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>16.7 / 25</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Method and fair test</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">One thing changes at a time. The steps are clear enough for another student to repeat.</p></div>
+<div class="s-score"><b>3</b><span>of 3</span><span>25 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Data and graphs</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A table and a graph. A label or unit is missing.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>13.3 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Conclusion</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">The answer matches the data. The hypothesis is mentioned.</p></div>
+<div class="s-score"><b>2</b><span>of 3</span><span>13.3 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Display and talk</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">A clear display. The student explains it with confidence and answers questions.</p></div>
+<div class="s-score"><b>3</b><span>of 3</span><span>10 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>12</b><span>of 15 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>78.3%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">Clear steps that another student could repeat.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-lab orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Science Fair Project  ·  7A</p><h1 class="sh-title" dir="auto">Kwame Boateng</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>Science 7 · Fernhill Middle School · Spring fair</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Question and hypothesis</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">The question is too broad, or the hypothesis is a guess with no reason.</p></div>
+<div class="s-score"><b>1</b><span>of 3</span><span>8.3 / 25</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Method and fair test</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">More than one thing changes, or the steps are hard to follow.</p></div>
+<div class="s-score"><b>1</b><span>of 3</span><span>8.3 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Data and graphs</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">Some data, with no graph or an unclear one.</p></div>
+<div class="s-score"><b>1</b><span>of 3</span><span>6.7 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Conclusion</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg on" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">No conclusion.</p></div>
+<div class="s-score"><b>0</b><span>of 3</span><span>0 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Display and talk</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Expert</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Capable</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Emerging</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Not yet</span></div><p class="s-desc" dir="auto">The display is hard to read, or the talk needs prompts.</p></div>
+<div class="s-score"><b>1</b><span>of 3</span><span>3.3 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>4</b><span>of 15 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>26.7%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">Let us meet on Monday and rebuild the method together.</p></div></div>
+</section>
+<section class="sheet sheet-summary theme-lab orient-landscape" data-kind="summary" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Science 7 · Fernhill Middle School  ·  Mr. Osei  ·  Spring fair</p><h1 class="sh-title" dir="auto">Science Fair Project</h1><p class="sh-sub" dir="auto">Ask a question, test it, show what you found</p></div>
+<div class="sh-tag"><b>Class summary</b><span>6 students</span></div>
+
+</header><div class="sh-main"><table class="sum" style="--rp:0.95em"><thead><tr><th scope="col">Student</th><th scope="col" dir="auto">Question and hypothesis</th><th scope="col" dir="auto">Method and fair test</th><th scope="col" dir="auto">Data and graphs</th><th scope="col" dir="auto">Conclusion</th><th scope="col" dir="auto">Display and talk</th><th scope="col">Total</th><th scope="col">%</th></tr></thead><tbody><tr><th scope="row"><bdi>Noor Haddad</bdi></th><td>3</td><td>2</td><td>3</td><td>2</td><td>3</td><td>13</td><td class="s-pct">85%<i class="pbar" style="--p:85%"></i></td></tr>
+<tr><th scope="row"><bdi>Ben Whitfield</bdi></th><td>2</td><td>2</td><td>1</td><td>2</td><td>2</td><td>9</td><td class="s-pct">60%<i class="pbar" style="--p:60%"></i></td></tr>
+<tr><th scope="row"><bdi>Ximena Duarte</bdi></th><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>14</td><td class="s-pct">96.7%<i class="pbar" style="--p:97%"></i></td></tr>
+<tr><th scope="row"><bdi>Tomasz Kowalczyk</bdi></th><td>2</td><td>1</td><td>2</td><td>1</td><td>2</td><td>8</td><td class="s-pct">51.7%<i class="pbar" style="--p:52%"></i></td></tr>
+<tr><th scope="row"><bdi>Aiko Mori</bdi></th><td>2</td><td>3</td><td>2</td><td>2</td><td>3</td><td>12</td><td class="s-pct">78.3%<i class="pbar" style="--p:78%"></i></td></tr>
+<tr><th scope="row"><bdi>Kwame Boateng</bdi></th><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>4</td><td class="s-pct">26.7%<i class="pbar" style="--p:27%"></i></td></tr></tbody><tfoot><tr><th scope="row">Class average</th><td>2.2</td><td>2</td><td>2</td><td>1.7</td><td>2.2</td><td>10</td><td>66.4%</td></tr><tr><th scope="row">Highest</th><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>14</td><td>96.7%</td></tr><tr><th scope="row">Lowest</th><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>4</td><td>26.7%</td></tr></tfoot></table></div>
+</section>
+<section class="sheet sheet-distribution theme-lab orient-landscape" data-kind="distribution" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Science 7 · Fernhill Middle School  ·  Mr. Osei  ·  Spring fair</p><h1 class="sh-title" dir="auto">Science Fair Project</h1><p class="sh-sub" dir="auto">Ask a question, test it, show what you found</p></div>
+<div class="sh-tag"><b>Where the class landed</b><span>6 students</span></div>
+
+</header><div class="sh-main"><div class="legend"><span style="--lc:var(--l0);--on:var(--o0,#fff)"><i></i>Expert (3)</span><span style="--lc:var(--l1);--on:var(--o1,#fff)"><i></i>Capable (2)</span><span style="--lc:var(--l2);--on:var(--o2,#fff)"><i></i>Emerging (1)</span><span style="--lc:var(--l3);--on:var(--o3,#fff)"><i></i>Not yet (0)</span></div><div class="dist"><div class="d-row"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Question and hypothesis</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.3333333333333333 1 0">2</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.5 1 0">3</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.16666666666666666 1 0">1</span></div><div class="d-mean">2.2 / 3</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Method and fair test</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.3333333333333333 1 0">2</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.3333333333333333 1 0">2</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.3333333333333333 1 0">2</span></div><div class="d-mean">2 / 3</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Data and graphs</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.3333333333333333 1 0">2</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.3333333333333333 1 0">2</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.3333333333333333 1 0">2</span></div><div class="d-mean">2 / 3</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Conclusion</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.16666666666666666 1 0">1</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.5 1 0">3</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.16666666666666666 1 0">1</span><span class="d-seg" style="--lc:var(--l3);--on:var(--o3,#fff);flex:0.16666666666666666 1 0">1</span></div><div class="d-mean">1.7 / 3</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Display and talk</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.3333333333333333 1 0">2</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.5 1 0">3</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.16666666666666666 1 0">1</span></div><div class="d-mean">2.2 / 3</div></div></div></div>
+</section>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(c){var m=c.querySelector('.sh-main');var s=1;c.style.setProperty('--scale','1');while(m&&m.scrollHeight>m.clientHeight+1&&s>0.5){s=Math.round((s-0.02)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(m&&m.scrollHeight>m.clientHeight+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

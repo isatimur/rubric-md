@@ -1,0 +1,50 @@
+{
+  "name": "rubric-md",
+  "version": "0.1.0",
+  "description": "Write grading criteria in Markdown and print a clear rubric, with student score sheets. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "rubric-md": "cli/rubric-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-repo.mjs",
+    "print-check": "node scripts/print-check.mjs",
+    "site": "node scripts/build-site.mjs",
+    "og": "node scripts/og/render-og.mjs",
+    "shots": "node scripts/shoot-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "rubric",
+    "grading",
+    "education",
+    "score-sheet",
+    "markdown",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/rubric-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/rubric-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/rubric-md/issues"
+  },
+  "license": "MIT"
+}

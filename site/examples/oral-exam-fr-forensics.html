@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-fit="pending" data-sheets="12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épreuve orale de français</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--w:297mm;--h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8d9d5;display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 16px;min-height:100vh}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;padding:var(--pad);
+  background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(var(--fs) * var(--scale, 1));line-height:1.35;
+  overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18)}
+.sheet code{font-family:var(--label);font-size:.92em}
+.sh-head{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:2em;align-items:end}
+.sh-id{min-width:0}
+.sh-kicker{font-family:var(--label)}
+.sh-title{font-family:var(--head);font-weight:var(--head-w,700);line-height:1.05;text-wrap:balance}
+.sh-sub{margin-top:.3em}
+.sh-tag{text-align:end;font-family:var(--label);white-space:nowrap}
+.sh-tag b{display:block;font-weight:inherit}
+.sh-fields{grid-column:1/-1;display:flex;gap:2.4em;margin-top:1.1em}
+.fld{flex:1;display:flex;align-items:flex-end;gap:.6em;border-bottom:.1em solid var(--ink);padding-bottom:.15em;font-family:var(--label)}
+.fld.short{flex:.5}
+.sh-task{flex:none}
+.sh-task p+p,.sh-task p+ul,.sh-task ul+p{margin-top:.4em}
+.sh-task ul{padding-inline-start:1.3em}
+.sh-main{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.sh-foot{flex:none;display:flex;gap:2em;align-items:flex-end;justify-content:space-between}
+.sh-notes{flex:1}
+.sh-notes p+p{margin-top:.3em}
+.sh-sign{display:flex;gap:2em;flex:1;font-family:var(--label)}
+.sh-sign .fld{flex:1}
+.rub{width:100%;flex:1 1 auto;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.rub th,.rub td{vertical-align:top;text-align:start}
+.rub .col-crit{width:var(--crit-w,17%)}
+.crit{position:relative}
+.c-idx{display:block;font-family:var(--label)}
+.c-name{display:block;font-family:var(--head);font-weight:var(--crit-w-weight,700);line-height:1.15}
+.c-w{display:inline-block;font-family:var(--label)}
+.c-desc{display:block;margin-top:.35em;font-weight:400}
+.h-lvl .l-name{display:block;font-family:var(--head);line-height:1.1}
+.h-lvl .l-pts,.l-pts{display:block;font-family:var(--label)}
+.h-lvl .l-blurb{display:block;font-weight:400;margin-top:.2em}
+.cell{position:relative;line-height:1.32}
+.cell.cb{padding-block-end:2.3em}
+.cell .box{position:absolute;inset-inline-end:.6em;inset-block-end:.6em}
+.cell.blank{min-height:3em}
+.cell ul{padding-inline-start:1.1em}
+.box{display:inline-block;flex:none;width:1.1em;height:1.1em;border:.13em solid var(--ink);border-radius:var(--box-r,.15em);background:var(--box-bg,transparent);vertical-align:-.15em}
+.blocks{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:.6em;min-height:0}
+.blk{flex:1 1 0;display:flex;flex-direction:column;min-height:0}
+.b-head{display:flex;align-items:baseline;gap:.6em}
+.b-head .c-name{flex:1}
+.b-rows{flex:1;display:flex;flex-direction:column}
+.b-row{flex:1;display:grid;grid-template-columns:var(--lbl-w,9em) 1fr auto;gap:.8em;align-items:start;position:relative}
+.b-lvl{display:flex;align-items:baseline;justify-content:space-between;gap:.5em}
+.b-row .l-name{font-family:var(--head);line-height:1.1;display:block}
+.b-row .l-pts{display:block;white-space:nowrap}
+.b-row .b-txt{line-height:1.3}
+.b-row .box{margin-top:.1em}
+.srows{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.srow{flex:1 1 0;display:grid;grid-template-columns:var(--s-crit,22%) 1fr var(--s-score,7.5em);column-gap:1.4em;align-items:center;min-height:0}
+.s-crit{min-width:0}
+.s-mid{min-width:0}
+.s-desc{margin-top:.35em;line-height:1.3}
+.s-score{text-align:end;font-family:var(--label)}
+.s-score b{display:block;font-size:1.9em;line-height:1;font-weight:700}
+.s-score span{display:block}
+.meter{display:flex;gap:.25em}
+.seg{flex:1;min-width:0;padding:.38em .4em;line-height:1.1;text-align:center;border:.08em solid var(--rule);color:var(--muted);font-family:var(--label)}
+.seg.on{border-color:var(--lc);background:var(--lc);color:var(--on,#fff);font-weight:700}
+.stotal{flex:none;display:flex;gap:2em;align-items:stretch}
+.t-box{display:flex;flex-direction:column;justify-content:center}
+.t-box b{font-family:var(--head);font-size:2.4em;line-height:1;font-weight:var(--head-w,700)}
+.t-lab{font-family:var(--label);display:block}
+.scomment{flex:none;min-height:5.5em;display:flex;flex-direction:column}
+.scomment p{margin-top:.3em;line-height:1.4}
+.scomment .lines{flex:1;margin-top:.3em;background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.55em,var(--rule) 1.55em,var(--rule) calc(1.55em + .06em))}
+.sum{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto}
+.sum th,.sum td{text-align:center;padding:var(--rp,.45em) .5em;font-variant-numeric:tabular-nums}
+.pbar{display:block;position:relative;height:.3em;margin:.3em auto 0;width:4.2em;background:var(--rule)}
+.pbar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--accent)}
+.sum th:first-child,.sum td:first-child{text-align:start}
+.sum thead th{vertical-align:bottom;font-family:var(--head);line-height:1.1}
+.sum thead th:nth-last-child(-n+2){white-space:nowrap;overflow-wrap:normal}
+.sum .s-pct{font-weight:700}
+.sum tfoot th{font-family:var(--label)}
+.sum .low{color:var(--muted)}
+.dist{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-around;gap:.4em}
+.d-row{display:grid;grid-template-columns:var(--d-crit,24%) 1fr 4em;column-gap:1.2em;align-items:center}
+.d-bar{display:flex;height:3.4em;gap:.18em}
+.d-seg{display:flex;align-items:center;justify-content:center;min-width:0;background:var(--lc);color:var(--on,#fff);font-family:var(--label);font-weight:700}
+.d-mean{text-align:end;font-family:var(--label)}
+.legend{display:flex;flex-wrap:wrap;gap:.4em 1.4em;font-family:var(--label);margin-bottom:.8em}
+.legend span{display:inline-flex;align-items:center;gap:.45em}
+.legend i{width:1em;height:1em;background:var(--lc);display:inline-block}
+.star{display:inline-block;width:1em;height:1em;background:currentColor;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}
+.preview{display:flex;flex-direction:column;align-items:center;gap:14px}
+.frame{width:calc(var(--w) * var(--z));height:calc(var(--h) * var(--z));box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18)}
+.frame .sheet{transform:scale(var(--z));transform-origin:0 0;box-shadow:none}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+body.previews{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:36px}
+@media print{
+  html,body{width:var(--w)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none;break-after:page;break-inside:avoid}
+  .sheet:last-child{break-after:auto}
+}
+
+.theme-forensics{--paper:#ffffff;--ink:#15181f;--muted:#4f5668;--rule:#cfd3de;--accent:#12213f;
+  --head:"Cinzel","Trajan Pro","Palatino Linotype",Georgia,"Noto Naskh Arabic","Noto Serif CJK JP",serif;--body:"Libre Caslon Text","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif CJK JP",serif;
+  --label:"Cinzel","Palatino Linotype",Georgia,serif;--fs:9.2pt;--pad:13mm 15mm 11mm;--crit-w:19%;--head-w:600;--box-r:0;--box-bg:#fff;
+  --l0:#12213f;--l1:#2a4272;--l2:#52688f;--l3:#8996b2;--l4:#b5bed2;--l5:#d6dbe7;--o3:#12213f;--o4:#12213f;--o5:#12213f}
+.theme-forensics .sh-head{background:#12213f;color:#fff;margin:-13mm -15mm 1.2em;padding:13mm 15mm 7mm;border-bottom:1.1mm solid #a47e2a;position:relative;align-items:center}
+.theme-forensics .sh-head::after{content:"";position:absolute;left:0;right:0;bottom:-2.3mm;border-bottom:.25mm solid #a47e2a}
+.theme-forensics .sh-kicker{font-size:.72em;letter-spacing:.2em;text-transform:uppercase;color:#e9cd84;margin-bottom:.8em;font-weight:500}
+.theme-forensics .sh-title{font-size:2.35em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.12}
+.theme-forensics .sh-sub{font-style:italic;font-size:1.2em;color:#e9cd84;margin-top:.5em}
+.theme-forensics .sh-tag{font-size:.72em;letter-spacing:.2em;text-transform:uppercase;color:#e9cd84;line-height:1.7;border:.25mm solid #a47e2a;padding:.6em 1.3em;text-align:center}
+.theme-forensics .sh-tag b{font-size:1.25em;color:#fff;letter-spacing:.24em;font-weight:600}
+.theme-forensics .sh-fields .fld{border-bottom-color:#a47e2a;color:#e9cd84}
+.theme-forensics .sh-task{margin:1.6mm 0 1em;font-size:1.02em;text-align:center;font-style:italic;color:#2b3244;padding:0 8%}
+.theme-forensics .t-lab{font-family:var(--label);font-style:normal;font-size:.62em;letter-spacing:.24em;text-transform:uppercase;color:#a47e2a;margin-bottom:.35em;font-weight:600}
+.theme-forensics .sh-tick{text-align:center;font-style:italic;color:var(--muted);margin:-.4em 0 .8em}
+.theme-forensics .rub{border:.4mm solid #12213f;border-spacing:0}
+.theme-forensics .rub thead th{background:#eef0f6;border-bottom:.6mm double #12213f;padding:.7em .7em .6em;border-inline-start:.2mm solid #12213f;text-align:center}
+.theme-forensics .rub thead .h-crit{background:#12213f;color:#e9cd84;font-size:.66em;letter-spacing:.22em;text-transform:uppercase;vertical-align:bottom;border-inline-start:none;font-weight:600}
+.theme-forensics .h-lvl .l-name{font-size:.98em;letter-spacing:.1em;text-transform:uppercase;color:#12213f;font-weight:700}
+.theme-forensics .h-lvl .l-pts{font-size:.68em;letter-spacing:.14em;text-transform:uppercase;color:#a47e2a;margin-top:.4em;font-weight:600}
+.theme-forensics .rub tbody th,.theme-forensics .rub tbody td{padding:.75em .8em;border-top:.2mm solid #12213f;border-inline-start:.2mm solid #b9c0d3}
+.theme-forensics .rub tbody tr:first-child th,.theme-forensics .rub tbody tr:first-child td{border-top:none}
+.theme-forensics .rub tbody th.crit{background:#12213f;color:#fff;border-inline-start:none;border-top:.2mm solid #a47e2a}
+.theme-forensics .c-idx{font-size:.68em;letter-spacing:.2em;color:#e9cd84;margin-bottom:.4em;font-weight:600}
+.theme-forensics .c-name{font-size:1.02em;letter-spacing:.07em;text-transform:uppercase;font-weight:600;line-height:1.25}
+.theme-forensics .c-w{margin-top:.55em;font-family:var(--label);font-size:.85em;color:#e9cd84;border-top:.2mm solid #a47e2a;padding-top:.3em;letter-spacing:.14em}
+.theme-forensics .c-desc{font-size:.84em;color:#d5daea;font-style:italic}
+.theme-forensics .cell{font-size:.98em}
+.theme-forensics .cell.blank{background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.5em,#d9dce6 1.5em,#d9dce6 calc(1.5em + .1mm))}
+.theme-forensics .rub-single .h-lvl.std{background:#12213f;color:#fff}
+.theme-forensics .rub-single .h-lvl.std .l-name{color:#e9cd84}
+.theme-forensics .box{border:.35mm double #a47e2a;border-width:.55mm;width:1.1em;height:1.1em}
+.theme-forensics .sh-foot{margin-top:.9em;font-size:.9em}
+.theme-forensics .sh-notes{text-align:center;font-style:italic;color:var(--muted);padding:.5em 6%;border-top:.25mm solid #a47e2a;border-bottom:.25mm solid #a47e2a}
+.theme-forensics .sh-notes .t-lab{display:block}
+.theme-forensics .fld{border-bottom:.3mm solid #12213f;font-size:.66em;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding-bottom:.3em}
+.theme-forensics .b-head{background:#12213f;color:#fff;padding:.4em .9em;align-items:center;border-bottom:.5mm solid #a47e2a}
+.theme-forensics .b-head .c-idx{margin:0;color:#e9cd84}
+.theme-forensics .b-head .c-name{font-size:1.1em}
+.theme-forensics .b-head .c-w{margin:0;border:none;padding:0}
+.theme-forensics .blk .c-desc{color:var(--muted);padding:.3em .9em 0}
+.theme-forensics .b-rows{border:.2mm solid #12213f;border-top:none}
+.theme-forensics .b-row{padding:.4em .9em;border-bottom:.15mm solid #b9c0d3;--lbl-w:11.6em}
+.theme-forensics .b-row:last-child{border-bottom:none}
+.theme-forensics .b-row .l-name{font-size:.88em;letter-spacing:.1em;text-transform:uppercase;color:#12213f;font-weight:700}
+.theme-forensics .b-row .l-pts{font-size:.64em;letter-spacing:.14em;text-transform:uppercase;color:#a47e2a;font-weight:600}
+.theme-forensics .srow{border-bottom:.15mm solid #b9c0d3;padding:.5em 0}
+.theme-forensics .srow:first-child{border-top:.3mm solid #12213f}
+.theme-forensics .s-score b{font-size:2em;font-weight:600;color:#12213f}
+.theme-forensics .s-score{font-size:.78em}
+.theme-forensics .seg{font-size:.6em;letter-spacing:.12em;text-transform:uppercase;border-width:.2mm;border-color:#a9b2c9;color:var(--muted);padding:.65em .3em}
+.theme-forensics .seg.on{background:#12213f;border-color:#12213f;color:#e9cd84;font-weight:700;box-shadow:inset 0 0 0 .5mm #12213f,inset 0 0 0 .75mm #a47e2a}
+.theme-forensics .stotal{margin:.9em 0;padding:.8em 0;border-top:.3mm solid #12213f;border-bottom:.3mm solid #12213f;gap:3em;justify-content:center;position:relative}
+.theme-forensics .t-box{align-items:center;text-align:center}
+.theme-forensics .t-box b{font-size:2.5em;font-weight:600;color:#12213f}
+.theme-forensics .t-box.pct b{color:#a47e2a}
+.theme-forensics .t-box span{font-size:.8em;color:var(--muted)}
+.theme-forensics .scomment p{font-style:italic;font-size:1.05em;max-width:85%}
+.theme-forensics .sum{border:.4mm solid #12213f}
+.theme-forensics .sum thead th{background:#12213f;color:#e9cd84;font-size:.7em;letter-spacing:.12em;text-transform:uppercase;padding:.7em .5em;font-weight:600}
+.theme-forensics .sum tbody th,.theme-forensics .sum tbody td{border-top:.15mm solid #b9c0d3}
+.theme-forensics .sum tbody th{font-weight:700}
+.theme-forensics .sum tfoot th,.theme-forensics .sum tfoot td{border-top:.3mm solid #12213f;background:#eef0f6;font-size:.78em;letter-spacing:.04em}
+.theme-forensics .sum .s-pct{color:#12213f;font-weight:700}
+.theme-forensics .pbar{height:.3em;background:#dde1ec}
+.theme-forensics .pbar::after{background:#a47e2a}
+.theme-forensics .d-seg{border:.2mm solid #a47e2a;font-family:var(--body);font-weight:700}
+.theme-forensics .legend{font-size:.66em;letter-spacing:.1em;text-transform:uppercase}
+
+</style>
+</head>
+<body>
+<section class="sheet sheet-rubric theme-forensics orient-landscape" data-kind="rubric" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Français langue étrangère · Niveau B1  ·  Mme Dubois · Lycée des Quatre-Vents  ·  Juin</p><h1 class="sh-title" dir="auto">Épreuve orale de français</h1><p class="sh-sub" dir="auto">Présenter et défendre son point de vue</p></div>
+<div class="sh-tag"><b>Grille</b><span>100% · 25 pts</span></div>
+
+</header><div class="sh-task"><span class="t-lab">La consigne</span><p dir="auto">L&#39;élève présente un sujet de son choix pendant deux minutes, puis répond aux questions du jury pendant cinq minutes. Il ou elle défend son point de vue avec des arguments clairs.</p></div><div class="sh-main"><table class="rub" data-cols="5">
+<colgroup><col class="col-crit"><col><col><col><col><col></colgroup>
+<thead><tr><th class="h-crit" scope="col">Critère</th><th class="h-lvl" scope="col" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span class="l-name" dir="auto">Très bien</span><span class="l-pts">5 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span class="l-name" dir="auto">Bien</span><span class="l-pts">4 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span class="l-name" dir="auto">Satisfaisant</span><span class="l-pts">3 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span class="l-name" dir="auto">Fragile</span><span class="l-pts">1–2 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span class="l-name" dir="auto">Insuffisant</span><span class="l-pts">0 pts</span></th></tr></thead>
+<tbody><tr><th class="crit" scope="row"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span><span class="c-w">20%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span dir="auto">Les sons sont justes et l&#39;intonation est naturelle. Le jury comprend sans effort.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span dir="auto">Quelques erreurs de sons qui ne gênent pas la compréhension.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span dir="auto">Des erreurs régulières. Le jury doit parfois faire un effort.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span dir="auto">L&#39;accent gêne souvent la compréhension.</span></td><td class="cell" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span dir="auto">Le discours est presque impossible à comprendre.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span><span class="c-w">25%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span dir="auto">Le discours coule. Les pauses sont rares et servent le propos.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span dir="auto">Un débit régulier, avec quelques hésitations.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span dir="auto">Des pauses fréquentes, mais l&#39;élève va jusqu&#39;au bout de ses idées.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span dir="auto">Des phrases courtes et hachées. Le jury aide souvent.</span></td><td class="cell" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span dir="auto">L&#39;élève s&#39;arrête et ne reprend pas.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span><span class="c-w">25%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span dir="auto">Un vocabulaire riche et précis. Les temps verbaux sont bien choisis.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span dir="auto">Un vocabulaire varié. Des erreurs de grammaire sans conséquence.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span dir="auto">Un vocabulaire simple. Des erreurs qui reviennent, sans bloquer le sens.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span dir="auto">Un vocabulaire limité. Des erreurs qui changent le sens.</span></td><td class="cell" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span dir="auto">Les phrases sont incorrectes ou en anglais.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span><span class="c-w">20%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span dir="auto">Un point de vue clair, soutenu par des exemples précis.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span dir="auto">Un point de vue clair avec des exemples utiles.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span dir="auto">Le point de vue se devine. Peu d&#39;exemples.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span dir="auto">Les idées restent générales ou se répètent.</span></td><td class="cell" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span dir="auto">Pas de point de vue.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span><span class="c-w">10%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span dir="auto">Comprend toutes les questions et relance la conversation.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span dir="auto">Répond bien. Demande de répéter si besoin.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span dir="auto">Répond aux questions simples.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span dir="auto">Comprend avec de l&#39;aide.</span></td><td class="cell" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span dir="auto">Ne répond pas.</span></td></tr></tbody></table></div><footer class="sh-foot"><div class="sh-notes"><span class="t-lab">Remarques</span><p dir="auto">Le jury note chaque critère à voix basse, puis compare ses notes après le départ de l&#39;élève.</p></div></footer>
+</section>
+<section class="sheet sheet-student theme-forensics orient-landscape" data-kind="student" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Français langue étrangère · Niveau B1  ·  Mme Dubois · Lycée des Quatre-Vents  ·  Juin</p><h1 class="sh-title" dir="auto">Épreuve orale de français</h1><p class="sh-sub" dir="auto">Présenter et défendre son point de vue</p></div>
+<div class="sh-tag"><b>Auto-évaluation</b><span>100% · 25 pts</span></div>
+<div class="sh-fields"><div class="fld "><span>Nom</span></div><div class="fld short"><span>Classe</span></div><div class="fld short"><span>Date</span></div></div>
+</header><div class="sh-task"><span class="t-lab">La consigne</span><p dir="auto">L&#39;élève présente un sujet de son choix pendant deux minutes, puis répond aux questions du jury pendant cinq minutes. Il ou elle défend son point de vue avec des arguments clairs.</p></div><p class="sh-sub sh-tick" dir="auto">Coche la case qui correspond à ton travail.</p><div class="sh-main"><table class="rub" data-cols="5">
+<colgroup><col class="col-crit"><col><col><col><col><col></colgroup>
+<thead><tr><th class="h-crit" scope="col">Critère</th><th class="h-lvl" scope="col" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span class="l-name" dir="auto">Très bien</span><span class="l-pts">5 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span class="l-name" dir="auto">Bien</span><span class="l-pts">4 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span class="l-name" dir="auto">Satisfaisant</span><span class="l-pts">3 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span class="l-name" dir="auto">Fragile</span><span class="l-pts">1–2 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span class="l-name" dir="auto">Insuffisant</span><span class="l-pts">0 pts</span></th></tr></thead>
+<tbody><tr><th class="crit" scope="row"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span><span class="c-w">20%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span dir="auto">Les sons sont justes et l&#39;intonation est naturelle. Le jury comprend sans effort.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span dir="auto">Quelques erreurs de sons qui ne gênent pas la compréhension.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span dir="auto">Des erreurs régulières. Le jury doit parfois faire un effort.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span dir="auto">L&#39;accent gêne souvent la compréhension.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span dir="auto">Le discours est presque impossible à comprendre.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span><span class="c-w">25%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span dir="auto">Le discours coule. Les pauses sont rares et servent le propos.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span dir="auto">Un débit régulier, avec quelques hésitations.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span dir="auto">Des pauses fréquentes, mais l&#39;élève va jusqu&#39;au bout de ses idées.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span dir="auto">Des phrases courtes et hachées. Le jury aide souvent.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span dir="auto">L&#39;élève s&#39;arrête et ne reprend pas.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span><span class="c-w">25%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span dir="auto">Un vocabulaire riche et précis. Les temps verbaux sont bien choisis.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span dir="auto">Un vocabulaire varié. Des erreurs de grammaire sans conséquence.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span dir="auto">Un vocabulaire simple. Des erreurs qui reviennent, sans bloquer le sens.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span dir="auto">Un vocabulaire limité. Des erreurs qui changent le sens.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span dir="auto">Les phrases sont incorrectes ou en anglais.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span><span class="c-w">20%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span dir="auto">Un point de vue clair, soutenu par des exemples précis.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span dir="auto">Un point de vue clair avec des exemples utiles.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span dir="auto">Le point de vue se devine. Peu d&#39;exemples.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span dir="auto">Les idées restent générales ou se répètent.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span dir="auto">Pas de point de vue.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span><span class="c-w">10%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:5" data-i="0"><span dir="auto">Comprend toutes les questions et relance la conversation.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:4" data-i="1"><span dir="auto">Répond bien. Demande de répéter si besoin.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:3" data-i="2"><span dir="auto">Répond aux questions simples.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:2" data-i="3"><span dir="auto">Comprend avec de l&#39;aide.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l4);--on:var(--o4,#fff);--stars:1" data-i="4"><span dir="auto">Ne répond pas.</span><i class="box" aria-hidden="true"></i></td></tr></tbody></table></div><footer class="sh-foot"><div class="sh-sign"><div class="fld"><span>Ma note</span><span>/ 25</span></div><div class="fld"><span>Professeur</span></div></div></footer>
+</section>
+<section class="sheet sheet-sheet theme-forensics orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Épreuve orale de français  ·  1re B</p><h1 class="sh-title" dir="auto">Camille Roux</h1></div>
+<div class="sh-tag"><b>Fiche de notes</b><span>Français langue étrangère · Niveau B1 · Juin</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Quelques erreurs de sons qui ne gênent pas la compréhension.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>16 / 20</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un débit régulier, avec quelques hésitations.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>20 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un vocabulaire simple. Des erreurs qui reviennent, sans bloquer le sens.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>15 / 25</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un point de vue clair, soutenu par des exemples précis.</p></div>
+<div class="s-score"><b>5</b><span>sur 5</span><span>20 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Répond bien. Demande de répéter si besoin.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>8 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>20</b><span>sur 25 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Note pondérée</span><b>79%</b></div></div><div class="scomment"><span class="t-lab">Commentaires</span><p dir="auto">Un exposé vivant. Surveillez les temps du passé.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-forensics orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Épreuve orale de français  ·  1re B</p><h1 class="sh-title" dir="auto">Mehdi Benali</h1></div>
+<div class="sh-tag"><b>Fiche de notes</b><span>Français langue étrangère · Niveau B1 · Juin</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Des erreurs régulières. Le jury doit parfois faire un effort.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>12 / 20</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Des pauses fréquentes, mais l&#39;élève va jusqu&#39;au bout de ses idées.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>15 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un vocabulaire varié. Des erreurs de grammaire sans conséquence.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>20 / 25</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un point de vue clair avec des exemples utiles.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>16 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Répond aux questions simples.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>6 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>17</b><span>sur 25 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Note pondérée</span><b>69%</b></div></div><div class="scomment"><span class="t-lab">Commentaires</span><p dir="auto">De bons arguments. Entraînez-vous à relancer le jury.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-forensics orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Épreuve orale de français  ·  1re A</p><h1 class="sh-title" dir="auto">Élodie Martin</h1></div>
+<div class="sh-tag"><b>Fiche de notes</b><span>Français langue étrangère · Niveau B1 · Juin</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Les sons sont justes et l&#39;intonation est naturelle. Le jury comprend sans effort.</p></div>
+<div class="s-score"><b>5</b><span>sur 5</span><span>20 / 20</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un débit régulier, avec quelques hésitations.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>20 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un vocabulaire varié. Des erreurs de grammaire sans conséquence.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>20 / 25</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un point de vue clair avec des exemples utiles.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>16 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Comprend toutes les questions et relance la conversation.</p></div>
+<div class="s-score"><b>5</b><span>sur 5</span><span>10 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>22</b><span>sur 25 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Note pondérée</span><b>86%</b></div></div><div class="scomment"><span class="t-lab">Commentaires</span><p dir="auto">Une aisance remarquable.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-forensics orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Épreuve orale de français  ·  1re A</p><h1 class="sh-title" dir="auto">Lucas Pereira</h1></div>
+<div class="sh-tag"><b>Fiche de notes</b><span>Français langue étrangère · Niveau B1 · Juin</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Des erreurs régulières. Le jury doit parfois faire un effort.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>12 / 20</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg on" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Des phrases courtes et hachées. Le jury aide souvent.</p></div>
+<div class="s-score"><b>2</b><span>sur 5</span><span>10 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un vocabulaire simple. Des erreurs qui reviennent, sans bloquer le sens.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>15 / 25</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Le point de vue se devine. Peu d&#39;exemples.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>12 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Répond aux questions simples.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>6 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>14</b><span>sur 25 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Note pondérée</span><b>55%</b></div></div><div class="scomment"><span class="t-lab">Commentaires</span><p dir="auto">Parlez plus lentement et finissez vos phrases.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-forensics orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Épreuve orale de français  ·  1re B</p><h1 class="sh-title" dir="auto">Zoé Lambert</h1></div>
+<div class="sh-tag"><b>Fiche de notes</b><span>Français langue étrangère · Niveau B1 · Juin</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Quelques erreurs de sons qui ne gênent pas la compréhension.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>16 / 20</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Le discours coule. Les pauses sont rares et servent le propos.</p></div>
+<div class="s-score"><b>5</b><span>sur 5</span><span>25 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un vocabulaire riche et précis. Les temps verbaux sont bien choisis.</p></div>
+<div class="s-score"><b>5</b><span>sur 5</span><span>25 / 25</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un point de vue clair avec des exemples utiles.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>16 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Répond bien. Demande de répéter si besoin.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>8 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>22</b><span>sur 25 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Note pondérée</span><b>90%</b></div></div><div class="scomment"><span class="t-lab">Commentaires</span><p dir="auto">Un vocabulaire précis et riche.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-forensics orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Épreuve orale de français  ·  1re A</p><h1 class="sh-title" dir="auto">Nikolaï Volkov</h1></div>
+<div class="sh-tag"><b>Fiche de notes</b><span>Français langue étrangère · Niveau B1 · Juin</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg on" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">L&#39;accent gêne souvent la compréhension.</p></div>
+<div class="s-score"><b>2</b><span>sur 5</span><span>8 / 20</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Des pauses fréquentes, mais l&#39;élève va jusqu&#39;au bout de ses idées.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>15 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un vocabulaire simple. Des erreurs qui reviennent, sans bloquer le sens.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>15 / 25</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un point de vue clair avec des exemples utiles.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>16 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Répond bien. Demande de répéter si besoin.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>8 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>16</b><span>sur 25 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Note pondérée</span><b>62%</b></div></div><div class="scomment"><span class="t-lab">Commentaires</span><p dir="auto">Les idées sont bonnes. Travaillez les sons « u » et « r ».</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-forensics orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Épreuve orale de français  ·  1re B</p><h1 class="sh-title" dir="auto">Inès Gharbi</h1></div>
+<div class="sh-tag"><b>Fiche de notes</b><span>Français langue étrangère · Niveau B1 · Juin</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Quelques erreurs de sons qui ne gênent pas la compréhension.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>16 / 20</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Des pauses fréquentes, mais l&#39;élève va jusqu&#39;au bout de ses idées.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>15 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un vocabulaire varié. Des erreurs de grammaire sans conséquence.</p></div>
+<div class="s-score"><b>4</b><span>sur 5</span><span>20 / 25</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Le point de vue se devine. Peu d&#39;exemples.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>12 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Comprend toutes les questions et relance la conversation.</p></div>
+<div class="s-score"><b>5</b><span>sur 5</span><span>10 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>19</b><span>sur 25 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Note pondérée</span><b>73%</b></div></div><div class="scomment"><span class="t-lab">Commentaires</span><p dir="auto">Très bonne écoute du jury.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-forensics orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Épreuve orale de français  ·  1re A</p><h1 class="sh-title" dir="auto">Théo Garnier</h1></div>
+<div class="sh-tag"><b>Fiche de notes</b><span>Français langue étrangère · Niveau B1 · Juin</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg on" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">L&#39;accent gêne souvent la compréhension.</p></div>
+<div class="s-score"><b>1</b><span>sur 5</span><span>4 / 20</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg on" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Des phrases courtes et hachées. Le jury aide souvent.</p></div>
+<div class="s-score"><b>2</b><span>sur 5</span><span>10 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg on" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Un vocabulaire limité. Des erreurs qui changent le sens.</p></div>
+<div class="s-score"><b>2</b><span>sur 5</span><span>10 / 25</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Le point de vue se devine. Peu d&#39;exemples.</p></div>
+<div class="s-score"><b>3</b><span>sur 5</span><span>12 / 20</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Très bien</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Bien</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Satisfaisant</span><span class="seg on" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Fragile</span><span class="seg" style="--lc:var(--l4);--on:var(--o4,#fff)" dir="auto">Insuffisant</span></div><p class="s-desc" dir="auto">Comprend avec de l&#39;aide.</p></div>
+<div class="s-score"><b>2</b><span>sur 5</span><span>4 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>10</b><span>sur 25 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Note pondérée</span><b>40%</b></div></div><div class="scomment"><span class="t-lab">Commentaires</span><p dir="auto">Venez me voir pour préparer une seconde épreuve.</p></div></div>
+</section>
+<section class="sheet sheet-summary theme-forensics orient-landscape" data-kind="summary" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Français langue étrangère · Niveau B1  ·  Mme Dubois · Lycée des Quatre-Vents  ·  Juin</p><h1 class="sh-title" dir="auto">Épreuve orale de français</h1><p class="sh-sub" dir="auto">Présenter et défendre son point de vue</p></div>
+<div class="sh-tag"><b>Bilan de la classe</b><span>8 élèves</span></div>
+
+</header><div class="sh-main"><table class="sum" style="--rp:0.7em"><thead><tr><th scope="col">Élève</th><th scope="col" dir="auto">Prononciation et intonation</th><th scope="col" dir="auto">Aisance et fluidité</th><th scope="col" dir="auto">Vocabulaire et grammaire</th><th scope="col" dir="auto">Contenu et argumentation</th><th scope="col" dir="auto">Interaction avec le jury</th><th scope="col">Total</th><th scope="col">%</th></tr></thead><tbody><tr><th scope="row"><bdi>Camille Roux</bdi></th><td>4</td><td>4</td><td>3</td><td>5</td><td>4</td><td>20</td><td class="s-pct">79%<i class="pbar" style="--p:79%"></i></td></tr>
+<tr><th scope="row"><bdi>Mehdi Benali</bdi></th><td>3</td><td>3</td><td>4</td><td>4</td><td>3</td><td>17</td><td class="s-pct">69%<i class="pbar" style="--p:69%"></i></td></tr>
+<tr><th scope="row"><bdi>Élodie Martin</bdi></th><td>5</td><td>4</td><td>4</td><td>4</td><td>5</td><td>22</td><td class="s-pct">86%<i class="pbar" style="--p:86%"></i></td></tr>
+<tr><th scope="row"><bdi>Lucas Pereira</bdi></th><td>3</td><td>2</td><td>3</td><td>3</td><td>3</td><td>14</td><td class="s-pct">55%<i class="pbar" style="--p:55%"></i></td></tr>
+<tr><th scope="row"><bdi>Zoé Lambert</bdi></th><td>4</td><td>5</td><td>5</td><td>4</td><td>4</td><td>22</td><td class="s-pct">90%<i class="pbar" style="--p:90%"></i></td></tr>
+<tr><th scope="row"><bdi>Nikolaï Volkov</bdi></th><td>2</td><td>3</td><td>3</td><td>4</td><td>4</td><td>16</td><td class="s-pct">62%<i class="pbar" style="--p:62%"></i></td></tr>
+<tr><th scope="row"><bdi>Inès Gharbi</bdi></th><td>4</td><td>3</td><td>4</td><td>3</td><td>5</td><td>19</td><td class="s-pct">73%<i class="pbar" style="--p:73%"></i></td></tr>
+<tr><th scope="row"><bdi>Théo Garnier</bdi></th><td>1</td><td>2</td><td>2</td><td>3</td><td>2</td><td>10</td><td class="s-pct">40%<i class="pbar" style="--p:40%"></i></td></tr></tbody><tfoot><tr><th scope="row">Moyenne de la classe</th><td>3.3</td><td>3.3</td><td>3.5</td><td>3.8</td><td>3.8</td><td>17.5</td><td>69.3%</td></tr><tr><th scope="row">Maximum</th><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>22</td><td>90%</td></tr><tr><th scope="row">Minimum</th><td>1</td><td>2</td><td>2</td><td>3</td><td>2</td><td>10</td><td>40%</td></tr></tfoot></table></div>
+</section>
+<section class="sheet sheet-distribution theme-forensics orient-landscape" data-kind="distribution" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Français langue étrangère · Niveau B1  ·  Mme Dubois · Lycée des Quatre-Vents  ·  Juin</p><h1 class="sh-title" dir="auto">Épreuve orale de français</h1><p class="sh-sub" dir="auto">Présenter et défendre son point de vue</p></div>
+<div class="sh-tag"><b>Répartition de la classe</b><span>8 élèves</span></div>
+
+</header><div class="sh-main"><div class="legend"><span style="--lc:var(--l0);--on:var(--o0,#fff)"><i></i>Très bien (5)</span><span style="--lc:var(--l1);--on:var(--o1,#fff)"><i></i>Bien (4)</span><span style="--lc:var(--l2);--on:var(--o2,#fff)"><i></i>Satisfaisant (3)</span><span style="--lc:var(--l3);--on:var(--o3,#fff)"><i></i>Fragile (1–2)</span><span style="--lc:var(--l4);--on:var(--o4,#fff)"><i></i>Insuffisant (0)</span></div><div class="dist"><div class="d-row"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Prononciation et intonation</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.125 1 0">1</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.375 1 0">3</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.25 1 0">2</span><span class="d-seg" style="--lc:var(--l3);--on:var(--o3,#fff);flex:0.25 1 0">2</span></div><div class="d-mean">3.3 / 5</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Aisance et fluidité</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.125 1 0">1</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.25 1 0">2</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.375 1 0">3</span><span class="d-seg" style="--lc:var(--l3);--on:var(--o3,#fff);flex:0.25 1 0">2</span></div><div class="d-mean">3.3 / 5</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Vocabulaire et grammaire</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.125 1 0">1</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.375 1 0">3</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.375 1 0">3</span><span class="d-seg" style="--lc:var(--l3);--on:var(--o3,#fff);flex:0.125 1 0">1</span></div><div class="d-mean">3.5 / 5</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Contenu et argumentation</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.125 1 0">1</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.5 1 0">4</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.375 1 0">3</span></div><div class="d-mean">3.8 / 5</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Interaction avec le jury</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.25 1 0">2</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.375 1 0">3</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.25 1 0">2</span><span class="d-seg" style="--lc:var(--l3);--on:var(--o3,#fff);flex:0.125 1 0">1</span></div><div class="d-mean">3.8 / 5</div></div></div></div>
+</section>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(c){var m=c.querySelector('.sh-main');var s=1;c.style.setProperty('--scale','1');while(m&&m.scrollHeight>m.clientHeight+1&&s>0.5){s=Math.round((s-0.02)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(m&&m.scrollHeight>m.clientHeight+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending" data-sheets="12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persuasive Essay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--w:297mm;--h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8d9d5;display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 16px;min-height:100vh}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;padding:var(--pad);
+  background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(var(--fs) * var(--scale, 1));line-height:1.35;
+  overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18)}
+.sheet code{font-family:var(--label);font-size:.92em}
+.sh-head{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:2em;align-items:end}
+.sh-id{min-width:0}
+.sh-kicker{font-family:var(--label)}
+.sh-title{font-family:var(--head);font-weight:var(--head-w,700);line-height:1.05;text-wrap:balance}
+.sh-sub{margin-top:.3em}
+.sh-tag{text-align:end;font-family:var(--label);white-space:nowrap}
+.sh-tag b{display:block;font-weight:inherit}
+.sh-fields{grid-column:1/-1;display:flex;gap:2.4em;margin-top:1.1em}
+.fld{flex:1;display:flex;align-items:flex-end;gap:.6em;border-bottom:.1em solid var(--ink);padding-bottom:.15em;font-family:var(--label)}
+.fld.short{flex:.5}
+.sh-task{flex:none}
+.sh-task p+p,.sh-task p+ul,.sh-task ul+p{margin-top:.4em}
+.sh-task ul{padding-inline-start:1.3em}
+.sh-main{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.sh-foot{flex:none;display:flex;gap:2em;align-items:flex-end;justify-content:space-between}
+.sh-notes{flex:1}
+.sh-notes p+p{margin-top:.3em}
+.sh-sign{display:flex;gap:2em;flex:1;font-family:var(--label)}
+.sh-sign .fld{flex:1}
+.rub{width:100%;flex:1 1 auto;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.rub th,.rub td{vertical-align:top;text-align:start}
+.rub .col-crit{width:var(--crit-w,17%)}
+.crit{position:relative}
+.c-idx{display:block;font-family:var(--label)}
+.c-name{display:block;font-family:var(--head);font-weight:var(--crit-w-weight,700);line-height:1.15}
+.c-w{display:inline-block;font-family:var(--label)}
+.c-desc{display:block;margin-top:.35em;font-weight:400}
+.h-lvl .l-name{display:block;font-family:var(--head);line-height:1.1}
+.h-lvl .l-pts,.l-pts{display:block;font-family:var(--label)}
+.h-lvl .l-blurb{display:block;font-weight:400;margin-top:.2em}
+.cell{position:relative;line-height:1.32}
+.cell.cb{padding-block-end:2.3em}
+.cell .box{position:absolute;inset-inline-end:.6em;inset-block-end:.6em}
+.cell.blank{min-height:3em}
+.cell ul{padding-inline-start:1.1em}
+.box{display:inline-block;flex:none;width:1.1em;height:1.1em;border:.13em solid var(--ink);border-radius:var(--box-r,.15em);background:var(--box-bg,transparent);vertical-align:-.15em}
+.blocks{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:.6em;min-height:0}
+.blk{flex:1 1 0;display:flex;flex-direction:column;min-height:0}
+.b-head{display:flex;align-items:baseline;gap:.6em}
+.b-head .c-name{flex:1}
+.b-rows{flex:1;display:flex;flex-direction:column}
+.b-row{flex:1;display:grid;grid-template-columns:var(--lbl-w,9em) 1fr auto;gap:.8em;align-items:start;position:relative}
+.b-lvl{display:flex;align-items:baseline;justify-content:space-between;gap:.5em}
+.b-row .l-name{font-family:var(--head);line-height:1.1;display:block}
+.b-row .l-pts{display:block;white-space:nowrap}
+.b-row .b-txt{line-height:1.3}
+.b-row .box{margin-top:.1em}
+.srows{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.srow{flex:1 1 0;display:grid;grid-template-columns:var(--s-crit,22%) 1fr var(--s-score,7.5em);column-gap:1.4em;align-items:center;min-height:0}
+.s-crit{min-width:0}
+.s-mid{min-width:0}
+.s-desc{margin-top:.35em;line-height:1.3}
+.s-score{text-align:end;font-family:var(--label)}
+.s-score b{display:block;font-size:1.9em;line-height:1;font-weight:700}
+.s-score span{display:block}
+.meter{display:flex;gap:.25em}
+.seg{flex:1;min-width:0;padding:.38em .4em;line-height:1.1;text-align:center;border:.08em solid var(--rule);color:var(--muted);font-family:var(--label)}
+.seg.on{border-color:var(--lc);background:var(--lc);color:var(--on,#fff);font-weight:700}
+.stotal{flex:none;display:flex;gap:2em;align-items:stretch}
+.t-box{display:flex;flex-direction:column;justify-content:center}
+.t-box b{font-family:var(--head);font-size:2.4em;line-height:1;font-weight:var(--head-w,700)}
+.t-lab{font-family:var(--label);display:block}
+.scomment{flex:none;min-height:5.5em;display:flex;flex-direction:column}
+.scomment p{margin-top:.3em;line-height:1.4}
+.scomment .lines{flex:1;margin-top:.3em;background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.55em,var(--rule) 1.55em,var(--rule) calc(1.55em + .06em))}
+.sum{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto}
+.sum th,.sum td{text-align:center;padding:var(--rp,.45em) .5em;font-variant-numeric:tabular-nums}
+.pbar{display:block;position:relative;height:.3em;margin:.3em auto 0;width:4.2em;background:var(--rule)}
+.pbar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--accent)}
+.sum th:first-child,.sum td:first-child{text-align:start}
+.sum thead th{vertical-align:bottom;font-family:var(--head);line-height:1.1}
+.sum thead th:nth-last-child(-n+2){white-space:nowrap;overflow-wrap:normal}
+.sum .s-pct{font-weight:700}
+.sum tfoot th{font-family:var(--label)}
+.sum .low{color:var(--muted)}
+.dist{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-around;gap:.4em}
+.d-row{display:grid;grid-template-columns:var(--d-crit,24%) 1fr 4em;column-gap:1.2em;align-items:center}
+.d-bar{display:flex;height:3.4em;gap:.18em}
+.d-seg{display:flex;align-items:center;justify-content:center;min-width:0;background:var(--lc);color:var(--on,#fff);font-family:var(--label);font-weight:700}
+.d-mean{text-align:end;font-family:var(--label)}
+.legend{display:flex;flex-wrap:wrap;gap:.4em 1.4em;font-family:var(--label);margin-bottom:.8em}
+.legend span{display:inline-flex;align-items:center;gap:.45em}
+.legend i{width:1em;height:1em;background:var(--lc);display:inline-block}
+.star{display:inline-block;width:1em;height:1em;background:currentColor;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}
+.preview{display:flex;flex-direction:column;align-items:center;gap:14px}
+.frame{width:calc(var(--w) * var(--z));height:calc(var(--h) * var(--z));box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18)}
+.frame .sheet{transform:scale(var(--z));transform-origin:0 0;box-shadow:none}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+body.previews{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:36px}
+@media print{
+  html,body{width:var(--w)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none;break-after:page;break-inside:avoid}
+  .sheet:last-child{break-after:auto}
+}
+
+.theme-academic{--paper:#ffffff;--ink:#1c1c25;--muted:#5b5d69;--rule:#d4d1d6;--accent:#741b33;
+  --head:"Newsreader","Source Serif 4","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif CJK JP","Noto Serif JP",serif;
+  --body:"Newsreader","Source Serif 4","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif CJK JP","Noto Serif JP",serif;
+  --label:"Public Sans","Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;
+  --fs:9.6pt;--pad:13mm 16mm 12mm;--crit-w:19%;--head-w:500;--box-r:0;
+  --l0:#4a0d1f;--l1:#741b33;--l2:#a35a6d;--l3:#c9a0ab;--l4:#ddc3ca;--l5:#ece0e3;--o3:#2a1217;--o4:#2a1217;--o5:#2a1217}
+.theme-academic .sh-head{padding-bottom:.9em;margin-bottom:1em;border-bottom:.35mm solid #1c1c25;position:relative}
+.theme-academic .sh-head::after{content:"";position:absolute;left:0;right:0;bottom:-.9mm;border-bottom:.12mm solid #1c1c25}
+.theme-academic .sh-kicker{font-size:.72em;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#741b33;margin-bottom:.7em}
+.theme-academic .sh-title{font-size:2.9em;font-weight:500;letter-spacing:-.012em;font-variation-settings:"opsz" 72}
+.theme-academic .sh-sub{font-size:1.28em;font-style:italic;color:var(--muted)}
+.theme-academic .sh-tag{font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.theme-academic .sh-tag b{font-family:var(--head);font-size:1.9em;letter-spacing:0;text-transform:none;color:#1c1c25;font-weight:500;line-height:1.1}
+.theme-academic .sh-task{margin-bottom:1.1em;padding:.1em 0 .1em 1em;border-inline-start:.5mm solid #741b33;font-style:italic;font-size:1.04em;max-width:78%}
+.theme-academic .t-lab{font-family:var(--label);font-style:normal;font-size:.66em;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#741b33;margin-bottom:.25em}
+.theme-academic .sh-tick{font-style:italic;color:var(--muted);margin:-.4em 0 .9em}
+.theme-academic .rub thead th{padding:.7em .8em .6em;border-top:.5mm solid #1c1c25;border-bottom:.2mm solid #1c1c25;font-weight:400}
+.theme-academic .rub .h-crit{font-family:var(--label);font-size:.7em;letter-spacing:.14em;text-transform:uppercase;font-weight:600;vertical-align:bottom;padding-inline-start:0}
+.theme-academic .h-lvl .l-name{font-size:1.2em;font-weight:600;font-variant:small-caps;letter-spacing:.04em;color:#741b33}
+.theme-academic .h-lvl .l-pts{font-size:.68em;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.35em}
+.theme-academic .rub tbody th,.theme-academic .rub tbody td{padding:.8em .8em;border-bottom:.15mm solid var(--rule)}
+.theme-academic .rub tbody tr:last-child th,.theme-academic .rub tbody tr:last-child td{border-bottom:.5mm solid #1c1c25}
+.theme-academic .rub tbody th.crit{padding-inline-start:0}
+.theme-academic .c-idx{font-size:.66em;font-weight:600;letter-spacing:.14em;color:#741b33;margin-bottom:.3em}
+.theme-academic .c-name{font-size:1.18em;font-weight:600}
+.theme-academic .c-w{font-size:.76em;font-weight:600;color:#741b33;margin-top:.45em;letter-spacing:.06em}
+.theme-academic .c-desc{font-size:.88em;font-style:italic;color:var(--muted)}
+.theme-academic .rub-single .h-lvl.std{color:#741b33}
+.theme-academic .cell{font-size:.97em}
+.theme-academic .cell.blank{background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.45em,#e3e1e6 1.45em,#e3e1e6 calc(1.45em + .1mm))}
+.theme-academic .box{border-width:.2mm;width:1.05em;height:1.05em}
+.theme-academic .sh-foot,.theme-academic .sh-sign{margin-top:.9em;font-size:.9em}
+.theme-academic .sh-notes{font-style:italic;color:var(--muted);max-width:75%}
+.theme-academic .fld{border-bottom-width:.2mm;font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:.25em}
+.theme-academic .b-head{padding-bottom:.25em;border-bottom:.35mm solid #1c1c25}
+.theme-academic .b-row{padding:.45em 0;border-bottom:.12mm solid var(--rule);--lbl-w:10em}
+.theme-academic .b-row .l-name{font-weight:600;font-variant:small-caps;letter-spacing:.04em;color:#741b33}
+.theme-academic .b-row .l-pts{font-size:.68em;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.theme-academic .srow{border-bottom:.15mm solid var(--rule);padding:.5em 0}
+.theme-academic .srow:first-child{border-top:.5mm solid #1c1c25}
+.theme-academic .s-score b{font-family:var(--head);font-weight:500;font-size:2.1em;color:#741b33}
+.theme-academic .s-score{font-size:.78em}
+.theme-academic .seg{font-size:.68em;letter-spacing:.06em;text-transform:uppercase;padding:.5em .3em}
+.theme-academic .seg.on{letter-spacing:.06em}
+.theme-academic .stotal{margin-top:.9em;padding:.9em 0;border-top:.5mm solid #1c1c25;border-bottom:.15mm solid #1c1c25;gap:3em}
+.theme-academic .t-box b{font-weight:500;font-size:2.8em}
+.theme-academic .t-box.pct b{color:#741b33}
+.theme-academic .t-box span{font-size:.8em;color:var(--muted)}
+.theme-academic .t-box .t-lab{color:#741b33}
+.theme-academic .scomment{margin-top:.9em}
+.theme-academic .scomment p{font-style:italic;font-size:1.08em;max-width:80%}
+.theme-academic .sum thead th{padding:.6em .5em;border-top:.5mm solid #1c1c25;border-bottom:.2mm solid #1c1c25;font-size:.88em;font-weight:600}
+.theme-academic .sum tbody th,.theme-academic .sum tbody td{border-bottom:.12mm solid var(--rule);font-weight:400}
+.theme-academic .sum tbody th{font-weight:500}
+.theme-academic .sum tfoot th,.theme-academic .sum tfoot td{border-top:.2mm solid #1c1c25;font-size:.84em;padding-top:.5em}
+.theme-academic .sum tfoot tr:last-child th,.theme-academic .sum tfoot tr:last-child td{border-bottom:.5mm solid #1c1c25}
+.theme-academic .sum .s-pct{color:#741b33}
+.theme-academic .legend{font-size:.8em;color:var(--muted)}
+.theme-academic .d-bar{height:2.2em}
+.theme-academic .d-row .c-name{font-size:1.1em}
+
+</style>
+</head>
+<body>
+<section class="sheet sheet-rubric theme-academic orient-landscape" data-kind="rubric" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">English 10 · Hartwell Academy  ·  Ms. Alvarez  ·  Autumn term</p><h1 class="sh-title" dir="auto">Persuasive Essay</h1><p class="sh-sub" dir="auto">Should school start an hour later?</p></div>
+<div class="sh-tag"><b>Rubric</b><span>100% · 20 pts</span></div>
+
+</header><div class="sh-task"><span class="t-lab">The task</span><p dir="auto">Write a persuasive essay of 600 to 800 words. Take a clear position and defend it for a reader who disagrees with you. Hand in a final draft and your planning page.</p></div><div class="sh-main"><table class="rub" data-cols="4">
+<colgroup><col class="col-crit"><col><col><col><col></colgroup>
+<thead><tr><th class="h-crit" scope="col">Criterion</th><th class="h-lvl" scope="col" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span class="l-name" dir="auto">Exemplary</span><span class="l-pts">4 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span class="l-name" dir="auto">Proficient</span><span class="l-pts">3 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span class="l-name" dir="auto">Developing</span><span class="l-pts">2 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span class="l-name" dir="auto">Beginning</span><span class="l-pts">0–1 pts</span></th></tr></thead>
+<tbody><tr><th class="crit" scope="row"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span><span class="c-w">30%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">A bold, arguable claim that the whole essay serves. It names the best objection and answers it.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A clear claim that most of the essay supports. The opposing view gets a fair mention.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The claim is present but broad or uneven. Some paragraphs drift from it.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No clear claim, or the essay only reports on the topic.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span><span class="c-w">25%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">Specific, trusted sources. Every claim has a reason that links the evidence to the thesis.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">Relevant evidence for most claims. The reasoning is mostly clear.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">Evidence is thin, general or unsourced. Reasons are often missing.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">Few facts. Opinions stand in place of evidence.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span><span class="c-w">20%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">A hook, a clear path, and transitions that build the case. The ending gives the reader a reason to act.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A clear opening, middle and close. Most transitions work.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The order is mostly there, but paragraphs run together or repeat.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">The order is hard to follow. No clear opening or close.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span><span class="c-w">15%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">A confident voice that suits the reader. Sentences vary, and word choice is exact.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A steady, suitable voice. Sentences are clear.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The voice shifts or sounds flat. Many sentences start the same way.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">The tone suits neither the reader nor the task.</span></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span><span class="c-w">10%</span></th><td class="cell" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">Almost no errors. Citations are complete and follow the style guide.</span></td><td class="cell" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A few small errors that do not slow the reader.</span></td><td class="cell" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">Errors sometimes slow the reader. Citations are incomplete.</span></td><td class="cell" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">Errors often block meaning. No citations.</span></td></tr></tbody></table></div><footer class="sh-foot"><div class="sh-notes"><span class="t-lab">Notes</span><p dir="auto">Drafts that miss the word range lose no points here, but the evidence criterion will show it. Late work follows the school policy.</p></div></footer>
+</section>
+<section class="sheet sheet-student theme-academic orient-landscape" data-kind="student" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">English 10 · Hartwell Academy  ·  Ms. Alvarez  ·  Autumn term</p><h1 class="sh-title" dir="auto">Persuasive Essay</h1><p class="sh-sub" dir="auto">Should school start an hour later?</p></div>
+<div class="sh-tag"><b>Self check</b><span>100% · 20 pts</span></div>
+<div class="sh-fields"><div class="fld "><span>Name</span></div><div class="fld short"><span>Class</span></div><div class="fld short"><span>Date</span></div></div>
+</header><div class="sh-task"><span class="t-lab">The task</span><p dir="auto">Write a persuasive essay of 600 to 800 words. Take a clear position and defend it for a reader who disagrees with you. Hand in a final draft and your planning page.</p></div><p class="sh-sub sh-tick" dir="auto">Tick the box that matches your work.</p><div class="sh-main"><table class="rub" data-cols="4">
+<colgroup><col class="col-crit"><col><col><col><col></colgroup>
+<thead><tr><th class="h-crit" scope="col">Criterion</th><th class="h-lvl" scope="col" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span class="l-name" dir="auto">Exemplary</span><span class="l-pts">4 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span class="l-name" dir="auto">Proficient</span><span class="l-pts">3 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span class="l-name" dir="auto">Developing</span><span class="l-pts">2 pts</span></th><th class="h-lvl" scope="col" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span class="l-name" dir="auto">Beginning</span><span class="l-pts">0–1 pts</span></th></tr></thead>
+<tbody><tr><th class="crit" scope="row"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span><span class="c-w">30%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">A bold, arguable claim that the whole essay serves. It names the best objection and answers it.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A clear claim that most of the essay supports. The opposing view gets a fair mention.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The claim is present but broad or uneven. Some paragraphs drift from it.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">No clear claim, or the essay only reports on the topic.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span><span class="c-w">25%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">Specific, trusted sources. Every claim has a reason that links the evidence to the thesis.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">Relevant evidence for most claims. The reasoning is mostly clear.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">Evidence is thin, general or unsourced. Reasons are often missing.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">Few facts. Opinions stand in place of evidence.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span><span class="c-w">20%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">A hook, a clear path, and transitions that build the case. The ending gives the reader a reason to act.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A clear opening, middle and close. Most transitions work.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The order is mostly there, but paragraphs run together or repeat.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">The order is hard to follow. No clear opening or close.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span><span class="c-w">15%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">A confident voice that suits the reader. Sentences vary, and word choice is exact.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A steady, suitable voice. Sentences are clear.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">The voice shifts or sounds flat. Many sentences start the same way.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">The tone suits neither the reader nor the task.</span><i class="box" aria-hidden="true"></i></td></tr>
+<tr><th class="crit" scope="row"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span><span class="c-w">10%</span></th><td class="cell cb" style="--lc:var(--l0);--on:var(--o0,#fff);--stars:4" data-i="0"><span dir="auto">Almost no errors. Citations are complete and follow the style guide.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l1);--on:var(--o1,#fff);--stars:3" data-i="1"><span dir="auto">A few small errors that do not slow the reader.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l2);--on:var(--o2,#fff);--stars:2" data-i="2"><span dir="auto">Errors sometimes slow the reader. Citations are incomplete.</span><i class="box" aria-hidden="true"></i></td><td class="cell cb" style="--lc:var(--l3);--on:var(--o3,#fff);--stars:1" data-i="3"><span dir="auto">Errors often block meaning. No citations.</span><i class="box" aria-hidden="true"></i></td></tr></tbody></table></div><footer class="sh-foot"><div class="sh-sign"><div class="fld"><span>My score</span><span>/ 20</span></div><div class="fld"><span>Teacher</span></div></div></footer>
+</section>
+<section class="sheet sheet-sheet theme-academic orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Persuasive Essay  ·  10B</p><h1 class="sh-title" dir="auto">Amara Okafor</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>English 10 · Hartwell Academy · Autumn term</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span><span class="c-w">30%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A bold, arguable claim that the whole essay serves. It names the best objection and answers it.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>30 / 30</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Relevant evidence for most claims. The reasoning is mostly clear.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>18.8 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A hook, a clear path, and transitions that build the case. The ending gives the reader a reason to act.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>20 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span><span class="c-w">15%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A steady, suitable voice. Sentences are clear.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>11.3 / 15</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A few small errors that do not slow the reader.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>7.5 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>17</b><span>of 20 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>87.5%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">Strong counter-argument in paragraph four. Check your citation format.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-academic orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Persuasive Essay  ·  10B</p><h1 class="sh-title" dir="auto">Léa Fontaine</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>English 10 · Hartwell Academy · Autumn term</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span><span class="c-w">30%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A clear claim that most of the essay supports. The opposing view gets a fair mention.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>22.5 / 30</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Relevant evidence for most claims. The reasoning is mostly clear.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>18.8 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A clear opening, middle and close. Most transitions work.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>15 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span><span class="c-w">15%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A confident voice that suits the reader. Sentences vary, and word choice is exact.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>15 / 15</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Almost no errors. Citations are complete and follow the style guide.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>10 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>17</b><span>of 20 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>81.3%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">A lovely voice. Push the thesis further in your next draft.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-academic orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Persuasive Essay  ·  10B</p><h1 class="sh-title" dir="auto">田中 結衣</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>English 10 · Hartwell Academy · Autumn term</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span><span class="c-w">30%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A bold, arguable claim that the whole essay serves. It names the best objection and answers it.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>30 / 30</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Specific, trusted sources. Every claim has a reason that links the evidence to the thesis.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>25 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A clear opening, middle and close. Most transitions work.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>15 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span><span class="c-w">15%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A steady, suitable voice. Sentences are clear.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>11.3 / 15</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Almost no errors. Citations are complete and follow the style guide.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>10 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>18</b><span>of 20 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>91.3%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">Precise sources. The close could ask the reader to act.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-academic orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Persuasive Essay  ·  10A</p><h1 class="sh-title" dir="auto">Mateo Ruiz</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>English 10 · Hartwell Academy · Autumn term</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span><span class="c-w">30%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">The claim is present but broad or uneven. Some paragraphs drift from it.</p></div>
+<div class="s-score"><b>2</b><span>of 4</span><span>15 / 30</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Evidence is thin, general or unsourced. Reasons are often missing.</p></div>
+<div class="s-score"><b>2</b><span>of 4</span><span>12.5 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A clear opening, middle and close. Most transitions work.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>15 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span><span class="c-w">15%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">The voice shifts or sounds flat. Many sentences start the same way.</p></div>
+<div class="s-score"><b>2</b><span>of 4</span><span>7.5 / 15</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A few small errors that do not slow the reader.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>7.5 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>12</b><span>of 20 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>57.5%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">Good start. Name your sources, and link each fact to your claim.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-academic orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Persuasive Essay  ·  10A</p><h1 class="sh-title" dir="auto">Анна Петрова</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>English 10 · Hartwell Academy · Autumn term</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span><span class="c-w">30%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A clear claim that most of the essay supports. The opposing view gets a fair mention.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>22.5 / 30</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Specific, trusted sources. Every claim has a reason that links the evidence to the thesis.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>25 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A clear opening, middle and close. Most transitions work.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>15 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span><span class="c-w">15%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A steady, suitable voice. Sentences are clear.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>11.3 / 15</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Errors sometimes slow the reader. Citations are incomplete.</p></div>
+<div class="s-score"><b>2</b><span>of 4</span><span>5 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>15</b><span>of 20 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>78.8%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">Excellent evidence. Proofread for small errors before you hand in.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-academic orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Persuasive Essay  ·  10A</p><h1 class="sh-title" dir="auto">ليلى حداد</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>English 10 · Hartwell Academy · Autumn term</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span><span class="c-w">30%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A bold, arguable claim that the whole essay serves. It names the best objection and answers it.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>30 / 30</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Specific, trusted sources. Every claim has a reason that links the evidence to the thesis.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>25 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A hook, a clear path, and transitions that build the case. The ending gives the reader a reason to act.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>20 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span><span class="c-w">15%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg on" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A confident voice that suits the reader. Sentences vary, and word choice is exact.</p></div>
+<div class="s-score"><b>4</b><span>of 4</span><span>15 / 15</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A few small errors that do not slow the reader.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>7.5 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>19</b><span>of 20 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>97.5%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">A confident and well-built case from start to finish.</p></div></div>
+</section>
+<section class="sheet sheet-sheet theme-academic orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Persuasive Essay  ·  10B</p><h1 class="sh-title" dir="auto">Jonas Lindqvist</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>English 10 · Hartwell Academy · Autumn term</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span><span class="c-w">30%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A clear claim that most of the essay supports. The opposing view gets a fair mention.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>22.5 / 30</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Evidence is thin, general or unsourced. Reasons are often missing.</p></div>
+<div class="s-score"><b>2</b><span>of 4</span><span>12.5 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">The order is mostly there, but paragraphs run together or repeat.</p></div>
+<div class="s-score"><b>2</b><span>of 4</span><span>10 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span><span class="c-w">15%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A steady, suitable voice. Sentences are clear.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>11.3 / 15</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg on" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">A few small errors that do not slow the reader.</p></div>
+<div class="s-score"><b>3</b><span>of 4</span><span>7.5 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>13</b><span>of 20 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>63.8%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><div class="lines"></div></div></div>
+</section>
+<section class="sheet sheet-sheet theme-academic orient-landscape" data-kind="sheet" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">Persuasive Essay  ·  10A</p><h1 class="sh-title" dir="auto">Priya Raman</h1></div>
+<div class="sh-tag"><b>Score sheet</b><span>English 10 · Hartwell Academy · Autumn term</span></div>
+
+</header><div class="sh-main"><div class="srows"><div class="srow" data-i="0"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span><span class="c-w">30%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg on" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">No clear claim, or the essay only reports on the topic.</p></div>
+<div class="s-score"><b>1</b><span>of 4</span><span>7.5 / 30</span></div></div>
+<div class="srow" data-i="1"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span><span class="c-w">25%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Evidence is thin, general or unsourced. Reasons are often missing.</p></div>
+<div class="s-score"><b>2</b><span>of 4</span><span>12.5 / 25</span></div></div>
+<div class="srow" data-i="2"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span><span class="c-w">20%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">The order is mostly there, but paragraphs run together or repeat.</p></div>
+<div class="s-score"><b>2</b><span>of 4</span><span>10 / 20</span></div></div>
+<div class="srow" data-i="3"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span><span class="c-w">15%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">The voice shifts or sounds flat. Many sentences start the same way.</p></div>
+<div class="s-score"><b>2</b><span>of 4</span><span>7.5 / 15</span></div></div>
+<div class="srow" data-i="4"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span><span class="c-w">10%</span></div>
+<div class="s-mid"><div class="meter"><span class="seg" style="--lc:var(--l0);--on:var(--o0,#fff)" dir="auto">Exemplary</span><span class="seg" style="--lc:var(--l1);--on:var(--o1,#fff)" dir="auto">Proficient</span><span class="seg on" style="--lc:var(--l2);--on:var(--o2,#fff)" dir="auto">Developing</span><span class="seg" style="--lc:var(--l3);--on:var(--o3,#fff)" dir="auto">Beginning</span></div><p class="s-desc" dir="auto">Errors sometimes slow the reader. Citations are incomplete.</p></div>
+<div class="s-score"><b>2</b><span>of 4</span><span>5 / 10</span></div></div></div><div class="stotal"><div class="t-box"><span class="t-lab">Total</span><b>9</b><span>of 20 pts</span></div>
+<div class="t-box pct"><span class="t-lab">Weighted score</span><b>42.5%</b></div></div><div class="scomment"><span class="t-lab">Comments</span><p dir="auto">See me, and we will plan a second draft together.</p></div></div>
+</section>
+<section class="sheet sheet-summary theme-academic orient-landscape" data-kind="summary" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">English 10 · Hartwell Academy  ·  Ms. Alvarez  ·  Autumn term</p><h1 class="sh-title" dir="auto">Persuasive Essay</h1><p class="sh-sub" dir="auto">Should school start an hour later?</p></div>
+<div class="sh-tag"><b>Class summary</b><span>8 students</span></div>
+
+</header><div class="sh-main"><table class="sum" style="--rp:0.7em"><thead><tr><th scope="col">Student</th><th scope="col" dir="auto">Thesis and argument</th><th scope="col" dir="auto">Evidence and reasoning</th><th scope="col" dir="auto">Organization</th><th scope="col" dir="auto">Style and voice</th><th scope="col" dir="auto">Conventions</th><th scope="col">Total</th><th scope="col">%</th></tr></thead><tbody><tr><th scope="row"><bdi>Amara Okafor</bdi></th><td>4</td><td>3</td><td>4</td><td>3</td><td>3</td><td>17</td><td class="s-pct">87.5%<i class="pbar" style="--p:88%"></i></td></tr>
+<tr><th scope="row"><bdi>Léa Fontaine</bdi></th><td>3</td><td>3</td><td>3</td><td>4</td><td>4</td><td>17</td><td class="s-pct">81.3%<i class="pbar" style="--p:81%"></i></td></tr>
+<tr><th scope="row"><bdi>田中 結衣</bdi></th><td>4</td><td>4</td><td>3</td><td>3</td><td>4</td><td>18</td><td class="s-pct">91.3%<i class="pbar" style="--p:91%"></i></td></tr>
+<tr><th scope="row"><bdi>Mateo Ruiz</bdi></th><td>2</td><td>2</td><td>3</td><td>2</td><td>3</td><td>12</td><td class="s-pct">57.5%<i class="pbar" style="--p:58%"></i></td></tr>
+<tr><th scope="row"><bdi>Анна Петрова</bdi></th><td>3</td><td>4</td><td>3</td><td>3</td><td>2</td><td>15</td><td class="s-pct">78.8%<i class="pbar" style="--p:79%"></i></td></tr>
+<tr><th scope="row"><bdi>ليلى حداد</bdi></th><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>19</td><td class="s-pct">97.5%<i class="pbar" style="--p:98%"></i></td></tr>
+<tr><th scope="row"><bdi>Jonas Lindqvist</bdi></th><td>3</td><td>2</td><td>2</td><td>3</td><td>3</td><td>13</td><td class="s-pct">63.8%<i class="pbar" style="--p:64%"></i></td></tr>
+<tr><th scope="row"><bdi>Priya Raman</bdi></th><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>9</td><td class="s-pct">42.5%<i class="pbar" style="--p:43%"></i></td></tr></tbody><tfoot><tr><th scope="row">Class average</th><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>15</td><td>75%</td></tr><tr><th scope="row">Highest</th><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>19</td><td>97.5%</td></tr><tr><th scope="row">Lowest</th><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>9</td><td>42.5%</td></tr></tfoot></table></div>
+</section>
+<section class="sheet sheet-distribution theme-academic orient-landscape" data-kind="distribution" style="--w:297mm;--h:210mm">
+<header class="sh-head">
+<div class="sh-id"><p class="sh-kicker" dir="auto">English 10 · Hartwell Academy  ·  Ms. Alvarez  ·  Autumn term</p><h1 class="sh-title" dir="auto">Persuasive Essay</h1><p class="sh-sub" dir="auto">Should school start an hour later?</p></div>
+<div class="sh-tag"><b>Where the class landed</b><span>8 students</span></div>
+
+</header><div class="sh-main"><div class="legend"><span style="--lc:var(--l0);--on:var(--o0,#fff)"><i></i>Exemplary (4)</span><span style="--lc:var(--l1);--on:var(--o1,#fff)"><i></i>Proficient (3)</span><span style="--lc:var(--l2);--on:var(--o2,#fff)"><i></i>Developing (2)</span><span style="--lc:var(--l3);--on:var(--o3,#fff)"><i></i>Beginning (0–1)</span></div><div class="dist"><div class="d-row"><div class="s-crit"><span class="c-idx">01</span><span class="c-name" dir="auto">Thesis and argument</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.375 1 0">3</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.375 1 0">3</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.125 1 0">1</span><span class="d-seg" style="--lc:var(--l3);--on:var(--o3,#fff);flex:0.125 1 0">1</span></div><div class="d-mean">3 / 4</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">02</span><span class="c-name" dir="auto">Evidence and reasoning</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.375 1 0">3</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.25 1 0">2</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.375 1 0">3</span></div><div class="d-mean">3 / 4</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">03</span><span class="c-name" dir="auto">Organization</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.25 1 0">2</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.5 1 0">4</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.25 1 0">2</span></div><div class="d-mean">3 / 4</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">04</span><span class="c-name" dir="auto">Style and voice</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.25 1 0">2</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.5 1 0">4</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.25 1 0">2</span></div><div class="d-mean">3 / 4</div></div>
+<div class="d-row"><div class="s-crit"><span class="c-idx">05</span><span class="c-name" dir="auto">Conventions</span></div><div class="d-bar"><span class="d-seg" style="--lc:var(--l0);--on:var(--o0,#fff);flex:0.25 1 0">2</span><span class="d-seg" style="--lc:var(--l1);--on:var(--o1,#fff);flex:0.5 1 0">4</span><span class="d-seg" style="--lc:var(--l2);--on:var(--o2,#fff);flex:0.25 1 0">2</span></div><div class="d-mean">3 / 4</div></div></div></div>
+</section>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(c){var m=c.querySelector('.sh-main');var s=1;c.style.setProperty('--scale','1');while(m&&m.scrollHeight>m.clientHeight+1&&s>0.5){s=Math.round((s-0.02)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(m&&m.scrollHeight>m.clientHeight+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

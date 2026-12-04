@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubric MD · Write grading criteria in Markdown and print a clear rubric, with student score sheets.</title>
+<meta name="description" content="Write grading criteria in Markdown and print a clear rubric, with student score sheets. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/rubric-md/">
+<meta name="theme-color" content="#f3f5fa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rubric MD">
+<meta property="og:description" content="Write grading criteria in Markdown and print a clear rubric, with student score sheets.">
+<meta property="og:url" content="https://isatimur.github.io/rubric-md/">
+<meta property="og:image" content="https://isatimur.github.io/rubric-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Rubric MD: a printed rubric table, a score sheet and a class summary, with the line: Write grading criteria in Markdown and print a clear rubric, with student score sheets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="rubric-md home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0d1a33"/><path d="M14 22h36M14 34h36M14 46h36M26 14v40M38 14v40" stroke="#fff" stroke-width="2.5" opacity=".55"/><rect x="27.2" y="35.2" width="10.6" height="10.6" fill="#d42b2b"/></svg>
+      rubric-md
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#pages">The pages</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="https://github.com/isatimur/rubric-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source agent skill</p>
+        <h1>Write grading criteria in Markdown and print a <span class="pen">clear rubric</span>, with student score sheets.</h1>
+        <p class="lede">List your levels and criteria in one plain file. Add a scores file. Get the rubric, a tick-box version for students, a sheet for every student and a class summary.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="#examples">See the examples</a>
+        </div>
+        <p class="one-liner"><code>npx github:isatimur/rubric-md render essay.md</code></p>
+      </div>
+      <div class="desk">
+        <div class="stamp" aria-hidden="true"><div><b>5</b><span>themes</span></div></div>
+        <a class="back" href="examples/persuasive-essay-academic.html"><img src="shots/academic-rubric.jpg" width="1684" height="1191" alt="A printed rubric in the academic theme: five criteria down the side, four levels across, with the weight of each criterion in red"></a>
+        <a class="mid" href="examples/group-presentation-bright.html"><img src="shots/bright-sheet.jpg" width="1684" height="1191" alt="A score sheet in the bright theme: each criterion shows a row of colour-coded levels with the level reached filled in, then the total and the weighted score"></a>
+        <a class="low" href="examples/science-fair-lab.html"><img src="shots/lab-rubric.jpg" width="1684" height="1191" alt="A rubric in the lab theme on graph paper, with a red margin line and handwritten weights"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pages" aria-labelledby="pages-title">
+    <div class="wrap">
+      <p class="kicker">One file in, four kinds of page out</p>
+      <h2 id="pages-title">Everything a marking day needs.</h2>
+      <p class="section-lede">Every image below is real output from the engine. Open a page to see the whole file.</p>
+      <div class="four">
+        <figure>
+          <a href="examples/persuasive-essay-academic.html"><img src="shots/academic-rubric.jpg" width="1684" height="1191" loading="lazy" alt="The full rubric table: criteria down the side, performance levels across, each cell holding a descriptor"></a>
+          <figcaption><b>01</b><strong>The rubric</strong><span>Every criterion against every level, with weights and point ranges.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="examples/persuasive-essay-academic.html"><img src="shots/academic-student.jpg" width="1684" height="1191" loading="lazy" alt="The student version of the rubric: the same table with a tick box in each cell and blank lines for name, class and date"></a>
+          <figcaption><b>02</b><strong>The student version</strong><span>The same table with a tick box in each cell, so students check their own work first.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="examples/persuasive-essay-academic.html"><img src="shots/academic-sheet.jpg" width="1684" height="1191" loading="lazy" alt="A score sheet for one student: the level reached on each criterion, the total out of twenty, the weighted percentage and a comment"></a>
+          <figcaption><b>03</b><strong>A sheet for each student</strong><span>The level reached, the total, the weighted percentage and your comment.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="examples/persuasive-essay-academic.html"><img src="shots/academic-summary.jpg" width="1684" height="1191" loading="lazy" alt="The class summary: a table of every student's scores with totals and percentages, then the class average, highest and lowest"></a>
+          <figcaption><b>04</b><strong>The class summary</strong><span>All scores in one table, with the class average, the highest and the lowest.</span></figcaption>
+        </figure>
+      </div>
+      <p class="note">Also: single-point rubrics, landscape and portrait pages, A4 and US Letter, labels in English, French, Spanish, German and Portuguese, and right-to-left text.</p>
+    </div>
+  </section>
+
+  <section id="how" class="band" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 id="how-title">Write it. Check it. Print it.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Write the criteria</h3>
+          <p>List the levels, then each criterion with its weight. One bullet per level.</p>
+<pre class="code"><code><span class="c">---</span>
+title: Persuasive Essay
+theme: academic
+scores: persuasive-essay.scores.csv
+<span class="c">---</span>
+
+<span class="y">## Levels</span>
+- Exemplary | 4
+- Proficient | 3
+- Developing | 2
+- Beginning | 0-1
+
+<span class="y">## Criteria</span>
+<span class="y">### Thesis and argument (30%)</span>
+- Exemplary: A bold, arguable claim
+  that the whole essay serves.
+- Proficient: A clear claim that most
+  of the essay supports.</code></pre>
+        </li>
+        <li>
+          <h3>Check it</h3>
+          <p>The check proves the weights add up to 100 and every score fits a level. Each error says how to fix it.</p>
+<pre class="code"><code>$ npx github:isatimur/rubric-md validate essay.md
+<span class="g">ok: essay.md is valid (5 criteria, 4 levels, 8 students)</span>
+
+<span class="c"># after a typo in the scores file</span>
+<span class="r">error: essay.md: 1 problem</span>
+  - scores.csv: row 2 (Amara Okafor): "evidence" is 7, which fits no level (allowed scores: 4, 3, 2, 0–1)</code></pre>
+        </li>
+        <li>
+          <h3>Print it</h3>
+          <p>One HTML file holds every page. Open it and print, or save it as a PDF.</p>
+<pre class="code"><code>$ npx github:isatimur/rubric-md render essay.md
+<span class="g">wrote essay.html: theme academic, A4 landscape, 12 pages</span>
+
+<span class="c"># the 12 pages</span>
+1 rubric
+1 student version
+8 score sheets
+1 class summary
+1 level counts per criterion</code></pre>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="kicker">Five themes</p>
+      <h2 id="themes-title">Each theme is a full typographic identity.</h2>
+      <p class="section-lede">Not a new colour on the same page. Each one has its own type, its own table and its own way to show a level.</p>
+      <div class="gallery">
+        <figure>
+          <a href="examples/persuasive-essay-academic.html"><img src="shots/academic-rubric.jpg" width="1684" height="1191" loading="lazy" alt="Academic theme: a journal page with Newsreader serif type, booktabs rules and one oxblood accent"></a>
+          <figcaption><b>academic</b><span>A journal page. Serif type, booktabs rules, one oxblood accent.</span><i>Essays and papers</i></figcaption>
+        </figure>
+        <figure>
+          <a href="examples/ceramics-critique-critique.html"><img src="shots/critique-rubric.jpg" width="1191" height="1684" loading="lazy" alt="Critique theme on a portrait page: a heavy black headline with an acid-yellow marker stroke, outlined numerals and a hard black grid"></a>
+          <figcaption><b>critique</b><span>A studio wall sheet. Black grid, outlined numerals, one acid-yellow marker.</span><i>Studios and crit sessions</i></figcaption>
+        </figure>
+        <figure>
+          <a href="examples/group-presentation-bright.html"><img src="shots/bright-rubric.jpg" width="1684" height="1191" loading="lazy" alt="Bright theme: a single-point rubric with a rainbow ribbon under the title, rounded cards and stars on each column"></a>
+          <figcaption><b>bright</b><span>A primary classroom. Round headings, a colour for each level, stars.</span><i>Primary school</i></figcaption>
+        </figure>
+        <figure>
+          <a href="examples/science-fair-lab.html"><img src="shots/lab-rubric.jpg" width="1684" height="1191" loading="lazy" alt="Lab theme: graph paper with a red margin line, mono labels and circled handwritten weights"></a>
+          <figcaption><b>lab</b><span>A science notebook. Graph paper, a margin line, handwritten weights.</span><i>Projects and lab reports</i></figcaption>
+        </figure>
+        <figure>
+          <a href="examples/oral-exam-fr-forensics.html"><img src="shots/forensics-rubric.jpg" width="1684" height="1191" loading="lazy" alt="Forensics theme: a navy band with brass rules over a French oral exam rubric, set in Cinzel capitals"></a>
+          <figcaption><b>forensics</b><span>A judge's ballot. Navy band, brass rules, capitals.</span><i>Debates and oral exams</i></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ask-title">
+    <div class="wrap">
+      <p class="kicker">Ask your agent</p>
+      <h2 id="ask-title">Describe the task. It writes the file.</h2>
+      <blockquote class="ask">“Make a rubric for my Year 10 persuasive essay. Five criteria, four levels. Then print a score sheet for each student from this spreadsheet.”</blockquote>
+      <p class="note">The skill asks for the levels and weights it does not have, writes the Markdown, checks it, shows three themes so you can pick one, and renders the pages. It never invents your criteria or your students' scores.</p>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="kicker">Install</p>
+      <h2 id="install-title">Pick the way you work.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/rubric-md
+/plugin install rubric-md@rubric-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/rubric-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/rubric-md render essay.md --out essay.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+
+  <section id="examples" class="band" aria-labelledby="examples-title">
+    <div class="wrap">
+      <p class="kicker">Examples</p>
+      <h2 id="examples-title">Five rubrics to start from.</h2>
+      <p class="section-lede">All people, schools and scores are made up.</p>
+      <ul class="list">
+        <li><div><b>Persuasive essay</b></div><span>Weighted criteria and a scores CSV, with students from many scripts.</span><div class="links"><a href="examples/persuasive-essay-academic.html">Print pages</a><a href="https://github.com/isatimur/rubric-md/blob/main/examples/persuasive-essay.md">Markdown</a></div></li>
+        <li><div><b>Science fair project</b></div><span>Four levels on a three-point scale, with scores in YAML.</span><div class="links"><a href="examples/science-fair-lab.html">Print pages</a><a href="https://github.com/isatimur/rubric-md/blob/main/examples/science-fair.md">Markdown</a></div></li>
+        <li><div><b>Ceramics critique</b></div><span>Five levels, equal weights, on a portrait page.</span><div class="links"><a href="examples/ceramics-critique-critique.html">Print pages</a><a href="https://github.com/isatimur/rubric-md/blob/main/examples/ceramics-critique.md">Markdown</a></div></li>
+        <li><div><b>Group presentation</b></div><span>A single-point rubric, scored for groups.</span><div class="links"><a href="examples/group-presentation-bright.html">Print pages</a><a href="https://github.com/isatimur/rubric-md/blob/main/examples/group-presentation.md">Markdown</a></div></li>
+        <li><div><b>French oral exam</b></div><span>French labels, and a semicolon CSV with comma decimals.</span><div class="links"><a href="examples/oral-exam-fr-forensics.html">Print pages</a><a href="https://github.com/isatimur/rubric-md/blob/main/examples/oral-exam-fr.md">Markdown</a></div></li>
+      </ul>
+      <p class="note">The essay in every theme: <a href="examples/persuasive-essay-academic.html">academic</a>, <a href="examples/persuasive-essay-bright.html">bright</a>, <a href="examples/persuasive-essay-critique.html">critique</a>, <a href="examples/persuasive-essay-lab.html">lab</a>, <a href="examples/persuasive-essay-forensics.html">forensics</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="wordmark" href="./">rubric-md</a>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/rubric-md">Source on GitHub</a>.</p>
+    <p class="foot-skills">More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a> <a href="https://github.com/isatimur/menu-md">menu-md</a> <a href="https://github.com/isatimur/invoice-md">invoice-md</a> <a href="https://github.com/isatimur/certificate-md">certificate-md</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>rubric-md</title>
+  <rect width="64" height="64" rx="12" fill="#0d1a33"/>
+  <path d="M14 22h36M14 34h36M14 46h36M26 14v40M38 14v40" stroke="#ffffff" stroke-width="2.5" opacity=".55"/>
+  <rect x="27.2" y="35.2" width="10.6" height="10.6" fill="#d42b2b"/>
+</svg>
